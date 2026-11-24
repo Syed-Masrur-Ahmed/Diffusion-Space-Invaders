@@ -1,6 +1,6 @@
 """Serve web/ on localhost with the headers that let ONNX Runtime Web use several WASM threads.
 
-    python web/serve.py            # then open http://localhost:8765
+    python web/serve.py            # then open http://localhost:8765 (site) or /dev.html (benchmarks)
 
 Multi-threaded WASM needs SharedArrayBuffer, which browsers only allow on cross-origin isolated pages
 (COOP same-origin + COEP require-corp). The CDN script is loaded with crossorigin, so it still loads.

@@ -8,10 +8,11 @@ Karras sigmas unrolled (--steps, default 2 as in D11) and the EDM denoiser (EMA 
 CFG w = 1. `noise` is a standard normal (1,C,H,W); the graph scales it by sigma_max, as
 wm.diffusion.sampler.sample does, so the same noise gives the same frame as WorldModel.predict_next.
 With --fp16 it also writes <out stem>_fp16.onnx (float16 weights and math, float32 inputs and outputs).
-With --scenarios it writes web/scenarios.json (the demo scenarios as uint8 frames and actions).
+With --scenarios it writes web/scenarios.json (the demo scenarios: base64 uint8 frames (K,H,W,3) and actions).
 """
 
 import argparse
+import base64
 import json
 import sys
 import time
@@ -112,7 +113,7 @@ def main() -> None:
         out = []
         for e in json.loads(args.scenarios.read_text()):
             s = load_scenario(e, K)
-            out.append({"name": s.name, "frames": s.frames.reshape(-1).tolist(), "actions": s.actions.tolist()})
+            out.append({"name": s.name, "frames": base64.b64encode(s.frames.tobytes()).decode(), "actions": s.actions.tolist()})
         path = args.out.parent.parent / "scenarios.json"
         path.write_text(json.dumps({"K": K, "C": C, "H": H, "W": W, "scenarios": out}))
         print(f"wrote {path} ({len(out)} scenarios, {path.stat().st_size / 1e6:.1f} MB)")
