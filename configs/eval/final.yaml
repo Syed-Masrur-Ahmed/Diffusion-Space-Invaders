@@ -1,0 +1,80 @@
+# CP6-A final evaluation: the failure gallery (scripts/final_gallery.py) and the tables and figures of
+# docs/results.md (scripts/final_report.py). The GPU jobs are in scripts/slurm/final_runs.sh.
+#   python scripts/final_gallery.py --config configs/eval/final.yaml --set gallery.model=runs/<run>/checkpoints/ckpt_last.pt
+#   python scripts/final_report.py write --config configs/eval/final.yaml    # tables into docs/results.md, figures
+#   python scripts/final_report.py check --config configs/eval/final.yaml    # exit 1 if results.md is stale
+gallery:
+  model: runs/20261118-0501_final/checkpoints/ckpt_last.pt   # or copy_last
+  dataset_dirs: [data/eval]  # validation; data/test was used once, in Milestone 2
+  n: 64                      # trajectories, as in configs/eval/rollouts.yaml (same episodes and rows)
+  start: 32
+  T: 200
+  K: 4                       # copy_last only; a checkpoint's own K is used otherwise
+  num_steps: null            # null = the checkpoint's default (the final model stores 2, D11)
+  cfg_scale: null            # null = the checkpoint's default (1, D11)
+  seed: 0                    # CPU sampler generator (D21)
+  batch_size: 16
+  bands: [[1, 10], [11, 50], [51, 200]]   # horizon ranges the rates in final_gallery.json are reported over
+  n_examples: 4              # rows (real above generated) per figure
+  drift_horizons: [1, 10, 50, 100, 200]   # frames shown for the drift examples
+  offsets: [-10, -5, -2, 0]  # frames shown around an alien or laser error (0 = the error frame)
+  scale: 3                   # nearest upscaling in the figures
+  out_dir: docs/figures      # final_gallery.json and final_gallery_{drift,aliens,laser}.png
+
+report:
+  results_md: docs/results.md
+  fig_dir: docs/figures
+  horizons: [1, 10, 50, 100, 200]   # rollout table columns
+  # Each table lists "row name: source". A source is a metrics.json file, or file::run for files that hold
+  # several models (run = the run name inside the model tag, e.g. final for 20261118-0501_final_ckpt_last@ctx0,
+  # or real for the emulator). A missing file prints as "not run yet".
+  single_step_test:
+    copy-last: results/milestone2/test/single_step/copy_last/metrics.json
+    M1 (small, 20k, data/debug): results/milestone2/test/single_step/20261105-0558_debug_small_ckpt_last/metrics.json
+    R0 (small, 50k): results/milestone2/test/single_step/20261120-1753_m2_r0_ckpt_0050000/metrics.json
+    R0 seed 1: results/milestone2/test/single_step/20261120-2017_m2_r0_seed1_ckpt_0050000/metrics.json
+    R0 seed 2: results/milestone2/test/single_step/20261120-2032_m2_r0_seed2_ckpt_0050000/metrics.json
+    X1 (R0 + context noise): results/milestone2/test/single_step/20261121-0120_m2_x1_aug_ckpt_0050000/metrics.json
+    Final (base, 200k): results/milestone2/test/single_step/20261118-0501_final_ckpt_last/metrics.json
+  single_step_val:
+    copy-last: results/milestone2/e4/copy_last/metrics.json
+    M1 (small, 20k, data/debug): results/milestone2/e4/20261105-0558_debug_small_ckpt_last/metrics.json
+    Final (base, 200k): results/milestone2/e4/20261118-0501_final_ckpt_last/metrics.json
+  rollouts_test:
+    copy-last: results/milestone2/test/rollouts/copy_last/metrics.json
+    M1 (small, 20k, data/debug): results/milestone2/test/rollouts/m1/metrics.json
+    R0 (small, 50k): results/milestone2/test/rollouts/r0/metrics.json
+    R0 seed 1: results/milestone2/test/rollouts/r0_seed1/metrics.json
+    R0 seed 2: results/milestone2/test/rollouts/r0_seed2/metrics.json
+    X1 (R0 + context noise): results/milestone2/test/rollouts/x1_aug/metrics.json
+    Final (base, 200k): results/milestone2/test/rollouts/final/metrics.json
+  rollouts_val:
+    copy-last: results/milestone2/rollouts/copy_last/metrics.json
+    R0 (small, 50k): results/milestone2/rollouts/r0/metrics.json
+    X1 (R0 + context noise): results/milestone2/rollouts/x1_aug/metrics.json
+    CP4 aug-on (small, 50k, data/debug): results/cp6/rollouts/cp4_aug/metrics.json
+    Final, Euler N=2: results/cp6/rollouts/final_n2/metrics.json
+    Final, Euler N=10: results/cp6/rollouts/final_n10/metrics.json
+  counterfactual_test:
+    Real emulator: results/milestone2/test/counterfactual/metrics.json::real
+    copy-last: results/milestone2/test/counterfactual/metrics.json::copy_last
+    M1 (small, 20k, data/debug): results/milestone2/test/counterfactual_m1/metrics.json::debug_small
+    R0 (small, 50k): results/milestone2/test/counterfactual/metrics.json::m2_r0
+    X1 (R0 + context noise): results/milestone2/test/counterfactual/metrics.json::m2_x1_aug
+    Final (base, 200k): results/milestone2/test/counterfactual/metrics.json::final
+  events_val:
+    copy-last: results/milestone2/e9/events.json::copy_last
+    R0 (small, 50k): results/milestone2/e9/events.json::m2_r0
+    X1 (R0 + context noise): results/milestone2/e9/events.json::m2_x1_aug
+    Final (base, 200k): results/milestone2/e9/events.json::final
+  nn_val:
+    R0 (small, 50k): results/milestone2/e9/nn.json::m2_r0
+    X1 (R0 + context noise): results/milestone2/e9/nn.json::m2_x1_aug
+    Final (base, 200k): results/milestone2/e9/nn.json::final
+  speed:
+    Final (base, 200k): results/cp6/bench/results.json
+  gallery:
+    Final (base, 200k): docs/figures/final_gallery.json
+  figures:   # figure file name: the rollout table it plots
+    final_horizon_test.png: rollouts_test
+    final_horizon_val.png: rollouts_val
