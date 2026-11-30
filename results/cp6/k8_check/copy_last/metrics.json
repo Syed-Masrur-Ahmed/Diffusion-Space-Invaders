@@ -1,0 +1,39 @@
+{
+  "model": "copy_last",
+  "split": "val",
+  "n": 2048,
+  "val_windows": 26090,
+  "min_step": 60,
+  "eligible_windows": 24186,
+  "dataset_dirs": [
+    "/dartfs-hpc/scratch/f0079km/wm/data/debug"
+  ],
+  "K": 4,
+  "C": 3,
+  "num_steps": 2,
+  "cfg_scale": 1,
+  "seed": 0,
+  "device": "cuda",
+  "seconds": 2.1365387910045683,
+  "metrics": {
+    "psnr": {
+      "mean": 33.94345925655216,
+      "std": 15.451236958856834,
+      "ci95": 0.6691975589188324,
+      "n": 2048,
+      "capped_fraction": 0.04736328125
+    },
+    "ssim": {
+      "mean": 0.965482703759335,
+      "std": 0.03664447275308901,
+      "ci95": 0.0015870827545737885,
+      "n": 2048
+    },
+    "lpips": {
+      "mean": 0.012102125518443252,
+      "std": 0.01911712556562343,
+      "ci95": 0.0008279682588601311,
+      "n": 2048
+    }
+  }
+}
