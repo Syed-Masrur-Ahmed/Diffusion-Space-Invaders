@@ -23,3 +23,8 @@ tensorboard>=2.15
 jupyter>=1.0
 nbconvert>=7.0
 ipykernel>=6.0
+# Browser demo export (scripts/export_onnx.py): ONNX graph, dynamo exporter, fp16 conversion, CPU check.
+onnx>=1.17
+onnxscript>=0.2
+onnxconverter-common>=1.14
+onnxruntime>=1.20
