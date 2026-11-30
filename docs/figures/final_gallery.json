@@ -1,0 +1,393 @@
+{
+  "model": "runs/20261118-0501_final/checkpoints/ckpt_last.pt",
+  "dataset_dirs": [
+    "/dartfs-hpc/scratch/f0079km/wm/data/eval"
+  ],
+  "trajectories": [
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w000_00000.h5",
+      0
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w000_00000.h5",
+      2
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w000_00000.h5",
+      3
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w000_00000.h5",
+      5
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w000_00000.h5",
+      6
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w000_00000.h5",
+      8
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w000_00000.h5",
+      9
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w000_00000.h5",
+      11
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w000_00000.h5",
+      13
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w000_00000.h5",
+      14
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w000_00000.h5",
+      16
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w000_00000.h5",
+      17
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w000_00000.h5",
+      19
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w000_00000.h5",
+      20
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w000_00000.h5",
+      22
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w000_00000.h5",
+      24
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w000_00000.h5",
+      25
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w000_00000.h5",
+      27
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w000_00000.h5",
+      28
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w000_00000.h5",
+      30
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w000_00000.h5",
+      31
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w000_00000.h5",
+      33
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w001_00000.h5",
+      0
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w001_00000.h5",
+      1
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w001_00000.h5",
+      3
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w001_00000.h5",
+      4
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w001_00000.h5",
+      6
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w001_00000.h5",
+      7
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w001_00000.h5",
+      9
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w001_00000.h5",
+      11
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w001_00000.h5",
+      12
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w001_00000.h5",
+      14
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w001_00000.h5",
+      15
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w001_00000.h5",
+      17
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w001_00000.h5",
+      18
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w001_00000.h5",
+      20
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w001_00000.h5",
+      22
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w001_00000.h5",
+      23
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w001_00000.h5",
+      25
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w001_00000.h5",
+      26
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w001_00000.h5",
+      28
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w001_00000.h5",
+      29
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w001_00000.h5",
+      31
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w001_00000.h5",
+      33
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w001_00000.h5",
+      34
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w002_00000.h5",
+      1
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w002_00000.h5",
+      2
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w002_00000.h5",
+      4
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w002_00000.h5",
+      5
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w002_00000.h5",
+      7
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w002_00000.h5",
+      9
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w002_00000.h5",
+      10
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w002_00000.h5",
+      12
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w002_00000.h5",
+      13
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w003_00000.h5",
+      0
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w003_00000.h5",
+      1
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w003_00000.h5",
+      3
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w003_00000.h5",
+      5
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w003_00000.h5",
+      6
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w003_00000.h5",
+      8
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w003_00000.h5",
+      9
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w003_00000.h5",
+      11
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w003_00000.h5",
+      12
+    ],
+    [
+      "/dartfs-hpc/scratch/f0079km/wm/data/eval/shard_w003_00000.h5",
+      14
+    ]
+  ],
+  "start": 32,
+  "T": 200,
+  "num_steps": null,
+  "cfg_scale": null,
+  "seed": 0,
+  "bands": {
+    "1-10": {
+      "lpips": 0.003097978886216879,
+      "alien_signed_error": -0.3544642857142858,
+      "alien_abs_error": 0.4008928571428573,
+      "vanished_frac": 0.1109375,
+      "hallucinated_frac": 0.0109375,
+      "laser_real_frames": 139,
+      "laser_missed": 0.09352517985611511,
+      "laser_phantom": 0.011976047904191617
+    },
+    "11-50": {
+      "lpips": 0.021775182336568832,
+      "alien_signed_error": -0.7844122023809526,
+      "alien_abs_error": 1.3511904761904763,
+      "vanished_frac": 0.35234375,
+      "hallucinated_frac": 0.167578125,
+      "laser_real_frames": 555,
+      "laser_missed": 0.22342342342342342,
+      "laser_phantom": 0.06334164588528678
+    },
+    "51-200": {
+      "lpips": 0.07388849556446075,
+      "alien_signed_error": -0.2875099206349207,
+      "alien_abs_error": 2.322172619047619,
+      "vanished_frac": 0.3709375,
+      "hallucinated_frac": 0.3436458333333333,
+      "laser_real_frames": 2117,
+      "laser_missed": 0.7090222012281531,
+      "laser_phantom": 0.11345716958439128
+    }
+  },
+  "examples": {
+    "drift": [
+      {
+        "trajectory": 8,
+        "h": 1
+      },
+      {
+        "trajectory": 62,
+        "h": 1
+      },
+      {
+        "trajectory": 27,
+        "h": 1
+      },
+      {
+        "trajectory": 53,
+        "h": 1
+      }
+    ],
+    "vanished": [
+      {
+        "trajectory": 44,
+        "h": 199
+      },
+      {
+        "trajectory": 59,
+        "h": 188
+      },
+      {
+        "trajectory": 36,
+        "h": 160
+      },
+      {
+        "trajectory": 33,
+        "h": 184
+      }
+    ],
+    "hallucinated": [
+      {
+        "trajectory": 25,
+        "h": 190
+      },
+      {
+        "trajectory": 13,
+        "h": 147
+      },
+      {
+        "trajectory": 57,
+        "h": 200
+      },
+      {
+        "trajectory": 45,
+        "h": 190
+      }
+    ],
+    "laser_missed": [
+      {
+        "trajectory": 59,
+        "h": 2
+      },
+      {
+        "trajectory": 27,
+        "h": 3
+      },
+      {
+        "trajectory": 35,
+        "h": 3
+      },
+      {
+        "trajectory": 20,
+        "h": 4
+      }
+    ],
+    "laser_phantom": [
+      {
+        "trajectory": 10,
+        "h": 4
+      },
+      {
+        "trajectory": 59,
+        "h": 5
+      },
+      {
+        "trajectory": 20,
+        "h": 6
+      },
+      {
+        "trajectory": 38,
+        "h": 9
+      }
+    ]
+  }
+}

@@ -118,9 +118,9 @@ PSNR (dB):
 | copy-last | 30.20 ± 0.86 | 20.53 ± 0.15 | 15.53 ± 0.21 | 16.08 ± 0.12 | 15.83 ± 0.28 |
 | R0 (small, 50k) | 35.75 ± 1.35 | 24.47 ± 0.65 | 16.36 ± 0.28 | 15.90 ± 0.08 | 16.35 ± 0.32 |
 | X1 (R0 + context noise) | 36.41 ± 1.64 | 27.89 ± 1.40 | 23.57 ± 1.07 | 20.86 ± 0.87 | 18.53 ± 0.66 |
-| CP4 aug-on (small, 50k, data/debug) | not run yet (`results/cp6/rollouts/cp4_aug/metrics.json`) |  |  |  |  |
-| Final, Euler N=2 | not run yet (`results/cp6/rollouts/final_n2/metrics.json`) |  |  |  |  |
-| Final, Euler N=10 | not run yet (`results/cp6/rollouts/final_n10/metrics.json`) |  |  |  |  |
+| CP4 aug-on (small, 50k, data/debug) | 36.23 ± 1.72 | 27.31 ± 1.44 | 22.68 ± 1.22 | 19.16 ± 0.83 | 17.67 ± 0.56 |
+| Final, Euler N=2 | 45.55 ± 1.36 | 36.78 ± 2.05 | 22.63 ± 1.14 | 19.08 ± 0.70 | 16.56 ± 0.43 |
+| Final, Euler N=10 | 36.88 ± 0.94 | 31.96 ± 1.39 | 22.02 ± 0.97 | 19.45 ± 0.63 | 17.00 ± 0.44 |
 <!-- /table -->
 
 SSIM:
@@ -131,9 +131,9 @@ SSIM:
 | copy-last | 0.9688 ± 0.0083 | 0.8369 ± 0.0057 | 0.6173 ± 0.0097 | 0.6292 ± 0.0049 | 0.5779 ± 0.0196 |
 | R0 (small, 50k) | 0.8668 ± 0.0059 | 0.8204 ± 0.0090 | 0.5817 ± 0.0103 | 0.5520 ± 0.0048 | 0.5468 ± 0.0200 |
 | X1 (R0 + context noise) | 0.9151 ± 0.0076 | 0.8728 ± 0.0120 | 0.8178 ± 0.0163 | 0.7525 ± 0.0225 | 0.6655 ± 0.0253 |
-| CP4 aug-on (small, 50k, data/debug) | not run yet (`results/cp6/rollouts/cp4_aug/metrics.json`) |  |  |  |  |
-| Final, Euler N=2 | not run yet (`results/cp6/rollouts/final_n2/metrics.json`) |  |  |  |  |
-| Final, Euler N=10 | not run yet (`results/cp6/rollouts/final_n10/metrics.json`) |  |  |  |  |
+| CP4 aug-on (small, 50k, data/debug) | 0.9177 ± 0.0076 | 0.8699 ± 0.0128 | 0.7940 ± 0.0216 | 0.6986 ± 0.0282 | 0.6361 ± 0.0265 |
+| Final, Euler N=2 | 0.9651 ± 0.0022 | 0.9472 ± 0.0086 | 0.8304 ± 0.0183 | 0.7345 ± 0.0233 | 0.6113 ± 0.0227 |
+| Final, Euler N=10 | 0.7552 ± 0.0040 | 0.7147 ± 0.0091 | 0.6098 ± 0.0158 | 0.5380 ± 0.0189 | 0.4312 ± 0.0205 |
 <!-- /table -->
 
 LPIPS:
@@ -144,9 +144,9 @@ LPIPS:
 | copy-last | 0.0073 ± 0.0017 | 0.0340 ± 0.0012 | 0.0838 ± 0.0027 | 0.1558 ± 0.0074 | 0.2313 ± 0.0096 |
 | R0 (small, 50k) | 0.0058 ± 0.0020 | 0.0262 ± 0.0018 | 0.0872 ± 0.0036 | 0.1431 ± 0.0073 | 0.2131 ± 0.0087 |
 | X1 (R0 + context noise) | 0.0056 ± 0.0019 | 0.0165 ± 0.0028 | 0.0295 ± 0.0039 | 0.0552 ± 0.0063 | 0.0934 ± 0.0088 |
-| CP4 aug-on (small, 50k, data/debug) | not run yet (`results/cp6/rollouts/cp4_aug/metrics.json`) |  |  |  |  |
-| Final, Euler N=2 | not run yet (`results/cp6/rollouts/final_n2/metrics.json`) |  |  |  |  |
-| Final, Euler N=10 | not run yet (`results/cp6/rollouts/final_n10/metrics.json`) |  |  |  |  |
+| CP4 aug-on (small, 50k, data/debug) | 0.0060 ± 0.0020 | 0.0175 ± 0.0030 | 0.0350 ± 0.0053 | 0.0680 ± 0.0077 | 0.1172 ± 0.0136 |
+| Final, Euler N=2 | 0.0017 ± 0.0013 | 0.0062 ± 0.0023 | 0.0336 ± 0.0042 | 0.0622 ± 0.0060 | 0.1204 ± 0.0124 |
+| Final, Euler N=10 | 0.0029 ± 0.0020 | 0.0074 ± 0.0026 | 0.0323 ± 0.0040 | 0.0591 ± 0.0055 | 0.0984 ± 0.0102 |
 <!-- /table -->
 
 The final model is clearly best up to h = 10 and level with X1 (the `small` model with context noise) at
@@ -226,7 +226,9 @@ out on the section 3 trajectories and scores every generated frame with the sect
 <!-- table: gallery -->
 | Model | Horizons | LPIPS | Alien error (signed) | Vanished ≥ 1 | Hallucinated ≥ 1 | Real laser frames | Laser missed | Phantom laser |
 |---|---|---|---|---|---|---|---|---|
-| Final (base, 200k) | not run yet (`docs/figures/final_gallery.json`) |  |  |  |  |  |  |  |
+| Final (base, 200k) | 1-10 | 0.0031 | -0.35 | 11.1% | 1.1% | 139 | 9.4% | 1.20% |
+| Final (base, 200k) | 11-50 | 0.0218 | -0.78 | 35.2% | 16.8% | 555 | 22.3% | 6.33% |
+| Final (base, 200k) | 51-200 | 0.0739 | -0.29 | 37.1% | 34.4% | 2117 | 70.9% | 11.35% |
 <!-- /table -->
 
 - **Vanished / hallucinated:** the generated alien count is at least one alien below / above the real one.
@@ -246,7 +248,16 @@ teacher-forced on 512 `data/full` val windows). One agent step is 1/15 s of game
 <!-- table: speed -->
 | Model | Device | Euler N | Frames/s | PSNR (dB) | LPIPS |
 |---|---|---|---|---|---|
-| Final (base, 200k) | not run yet (`results/cp6/bench/results.json`) |  |  |  |  |
+| Final (base, 200k) | cuda | 1 | 277.5 | 41.04 | 0.0061 |
+| Final (base, 200k) | cuda | 2 | 130.1 | 41.05 | 0.0060 |
+| Final (base, 200k) | cuda | 3 | 92.4 | 37.41 | 0.0055 |
+| Final (base, 200k) | cuda | 5 | 63.7 | 35.96 | 0.0060 |
+| Final (base, 200k) | cuda | 10 | 28.8 | 34.93 | 0.0063 |
+| Final (base, 200k) | cpu | 1 | 15.4 | 41.18 | 0.0057 |
+| Final (base, 200k) | cpu | 2 | 7.8 | 41.20 | 0.0055 |
+| Final (base, 200k) | cpu | 3 | 5.6 | 37.76 | 0.0048 |
+| Final (base, 200k) | cpu | 5 | 3.4 | 36.31 | 0.0053 |
+| Final (base, 200k) | cpu | 10 | 1.7 | 35.22 | 0.0057 |
 <!-- /table -->
 
 For reference, the CP4 `small` model ran at 280 / 148 / 101 / 61 / 31 frames/s with Euler 1 / 2 / 3 / 5 / 10

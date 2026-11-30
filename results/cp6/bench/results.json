@@ -1,0 +1,128 @@
+{
+  "model": "runs/20261118-0501_final/checkpoints/ckpt_last.pt",
+  "channels_last": true,
+  "amp_dtype": null,
+  "compile": false,
+  "use_ema": true,
+  "seed": 0,
+  "quality_n": 512,
+  "n": 512,
+  "metrics": [
+    "psnr",
+    "lpips"
+  ],
+  "rows": [
+    {
+      "device": "cuda",
+      "method": "euler",
+      "num_steps": 1,
+      "steps_per_s": 277.46612158080484,
+      "psnr": 41.043239288032055,
+      "lpips": 0.006119119550227481,
+      "psnr_ci95": 0.7485024941255698,
+      "lpips_ci95": 0.0010589568399792136
+    },
+    {
+      "device": "cuda",
+      "method": "euler",
+      "num_steps": 2,
+      "steps_per_s": 130.14654400326643,
+      "psnr": 41.05313617363572,
+      "lpips": 0.0060089348809526655,
+      "psnr_ci95": 0.7460628360254447,
+      "lpips_ci95": 0.0010530164943414787
+    },
+    {
+      "device": "cuda",
+      "method": "euler",
+      "num_steps": 3,
+      "steps_per_s": 92.44486402654938,
+      "psnr": 37.40963726490736,
+      "lpips": 0.005495763329804504,
+      "psnr_ci95": 0.5681755524143016,
+      "lpips_ci95": 0.0010798468317606605
+    },
+    {
+      "device": "cuda",
+      "method": "euler",
+      "num_steps": 5,
+      "steps_per_s": 63.68166580146421,
+      "psnr": 35.964348286390305,
+      "lpips": 0.005976911892304315,
+      "psnr_ci95": 0.523969585190344,
+      "lpips_ci95": 0.0011192199451542574
+    },
+    {
+      "device": "cuda",
+      "method": "euler",
+      "num_steps": 10,
+      "steps_per_s": 28.823811104438253,
+      "psnr": 34.93259510025382,
+      "lpips": 0.006253039145178718,
+      "psnr_ci95": 0.48627441187505915,
+      "lpips_ci95": 0.0011295960729858702
+    },
+    {
+      "device": "cpu",
+      "method": "euler",
+      "num_steps": 1,
+      "steps_per_s": 15.392619902341243,
+      "psnr": 41.179718624800444,
+      "lpips": 0.005651296835033293,
+      "psnr_ci95": 0.7311143075735727,
+      "lpips_ci95": 0.0009717980992179742
+    },
+    {
+      "device": "cpu",
+      "method": "euler",
+      "num_steps": 2,
+      "steps_per_s": 7.770366456981264,
+      "psnr": 41.19959623366594,
+      "lpips": 0.005529549308917581,
+      "psnr_ci95": 0.7282141813071286,
+      "lpips_ci95": 0.0009625463589104338
+    },
+    {
+      "device": "cpu",
+      "method": "euler",
+      "num_steps": 3,
+      "steps_per_s": 5.607115440069863,
+      "psnr": 37.75933998823166,
+      "lpips": 0.004760135877845073,
+      "psnr_ci95": 0.5353944683423946,
+      "lpips_ci95": 0.0009380133512509924
+    },
+    {
+      "device": "cpu",
+      "method": "euler",
+      "num_steps": 5,
+      "steps_per_s": 3.4443287419984565,
+      "psnr": 36.31479497626424,
+      "lpips": 0.005323096260894999,
+      "psnr_ci95": 0.49567350846448877,
+      "lpips_ci95": 0.0010058050826553088
+    },
+    {
+      "device": "cpu",
+      "method": "euler",
+      "num_steps": 10,
+      "steps_per_s": 1.7039947813197314,
+      "psnr": 35.21847873553634,
+      "lpips": 0.005669901851575787,
+      "psnr_ci95": 0.463110134413247,
+      "lpips_ci95": 0.0010278438910727543
+    }
+  ],
+  "proposal": {
+    "method": "euler",
+    "device": "cuda",
+    "reference_steps": 10,
+    "tol_db": 0.3,
+    "min_steps_per_s": 15.0,
+    "num_steps": 1,
+    "psnr": 41.043239288032055,
+    "steps_per_s": 277.46612158080484,
+    "reference_psnr": 34.93259510025382,
+    "reason": null
+  }
+}
