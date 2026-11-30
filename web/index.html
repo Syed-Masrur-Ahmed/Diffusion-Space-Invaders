@@ -119,10 +119,10 @@
 <script>
 "use strict";
 // Large files live on Hugging Face (not in git). Served locally (web/serve.py) they come from web/ itself.
-const HF_BASE = "https://huggingface.co/Syed-Masrur-Ahmed/radiant-descent-demo/resolve/main/";
+const HF_BASE = "https://huggingface.co/Syed-Masrur-Ahmed/diffusion-space-invaders-demo/resolve/main/";
 const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
 const ASSETS = LOCAL ? "" : HF_BASE;
-const MODEL = "models/final_1step_fp16.onnx";
+const MODEL = (LOCAL ? "models/" : "") + "final_1step_fp16.onnx";  // top level of the Hugging Face repo
 const TARGET_HZ = 15;
 const SCENARIO_LABELS = { fresh_game: "Fresh game", few_invaders: "Few aliens", ufo: "UFO incoming", one_life: "Last life" };
 
