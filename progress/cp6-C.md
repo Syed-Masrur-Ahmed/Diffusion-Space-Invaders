@@ -53,7 +53,59 @@ Commands (macOS arm64, CPU, Python 3.13.16, torch 2.14.1):
 - Local environment: the `.venv` was created at the repo's old path (`~/ait budapest/deep learning/...`), so `activate` and the editable install point there. Subprocess tests then fail on `import wm` (21 tests). I ran the suites as `PYTHONPATH=$PWD .venv/bin/python -m pytest ...`. Re-running `setup.sh` fixes it. This is unrelated to this workflow.
 
 ## Results
-Pending: GPU runs on Discovery (below). After `report`, the tables will be in `docs/figures/ablation_results.md` and the plots in `docs/figures/ablation_{context_length,context_noise,steps,cfg}.png`.
+Discovery jobs ran on 2026-11-30 (commit `d1db010`). The full tables are in `docs/figures/ablation_results.md` and the plots in `docs/figures/ablation_{context_length,context_noise,steps,cfg}.png`.
+
+The expected checks pass:
+- `cfg` at w = 1.5/2/3 orders 35/35/36 of 36 branches, with fire response 0.583/0.552/0.521, matching CP5-C.
+- In `steps`, N=2 equals the w = 1 row.
+- Every variant used the same trajectories and branches.
+
+Rollouts below are `data/eval`, T=100, as PSNR dB / LPIPS.
+
+- **Context length: K=8 is much better.**
+
+  | Variant | h=10 | h=50 | h=100 |
+  |---|---|---|---|
+  | K=1 | 24.65 / 0.023 | 21.41 / 0.039 | 18.54 / 0.070 |
+  | K=4 | 29.35 / 0.014 | 22.72 / 0.035 | 19.49 / 0.064 |
+  | K=8 | **35.36 / 0.003** | **30.07 / 0.011** | **24.15 / 0.040** |
+
+  Control is the same for K=4 and K=8 (35-36/36 ordered, IDM move 0.675/0.692). K=1 has a weak fire response (0.39 vs 0.54).
+
+  Single-step check (`scripts/slurm/k8_check.sbatch`, `results/cp6/k8_check/`; 2,048 `data/debug` val targets at step ≥ 60, the same targets for every K; N=2), PSNR / SSIM / LPIPS:
+  - copy-last: 33.94 / 0.966 / 0.0121
+  - K=1: 33.94 / 0.831 / 0.0110
+  - K=4: 37.13 / 0.889 / 0.0078
+  - K=8: **42.18 / 0.941 / 0.0034**
+
+  Val loss at 47k-50k averages 0.00108 for K=8, against 0.00156 for K=4 and 0.00148 for K=1.
+
+  No sign of a leak:
+  - K=8 has 0% of windows at the PSNR cap.
+  - The loss drop is ~30%, not a collapse.
+  - The grids show K=8 occasionally drawing the wrong alien pose sharply.
+
+  What the grids show: K=4's errors are the alien animation pose (it blends the two march poses), and K=8 mostly gets it right. The march and animation cycle is longer than 4 agent steps, so 4 frames often cannot show its phase. One seed only; the +5 dB single-step and +7 dB h=50 gaps are far beyond seed noise (~1 dB).
+- **Context noise:** off collapses at long horizons (h=50: 16.59 / 0.080). `shared` (22.72 / 0.035) and `per_frame` (22.57 / 0.032) are equal within CI; `per_frame` is slightly ahead at h=100 (0.057 vs 0.064 LPIPS), within seed noise. Keep `shared` (D22).
+- **Steps** (final model):
+
+  | N | h=1 | h=50 | h=100 | eval s |
+  |---|---|---|---|---|
+  | 1 | 46.07 | 23.44 | 19.16 | 13 |
+  | 2 | 46.08 | 23.72 | 19.09 | 25 |
+  | 3 | 40.30 | 23.15 | 20.01 | 37 |
+  | 5 | 38.78 | 22.87 | 19.52 | 61 |
+  | 10 | 37.52 | 22.55 | 19.49 | 121 |
+
+  LPIPS is 0.030-0.032 at h=50 for every N. Control is equal (34-35/36). N=1 ties N=2 at half the cost, and more steps lose short-horizon quality without a gain to h=100. D11 (N=2) holds on `base`.
+- **CFG** (final model, w = 1/1.5/2/3):
+  - h=50 PSNR: 23.72/23.83/23.67/22.38
+  - ordered: 34/35/35/36 of 36
+  - fire response: 0.599/0.583/0.552/0.521
+  - IDM move: 0.681/0.679/0.675/0.674
+
+  The LEFT/RIGHT sensitivity rises with w (1.97 → 3.75) by construction. w > 1 adds nothing measurable at 2× cost, so w = 1 holds (D11).
+
 
 **For Syed (Discovery, from the repo root on this branch or after the merge).** Prerequisites:
 - `<scratch>/data` holds `debug/`, `eval/` (the 39,860-row copy) and `full/`.

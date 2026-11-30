@@ -40,8 +40,34 @@
 - The `slow`, `env` and `gpu` suites were not run: this workflow adds none of those tests.
 
 ## Results
-- No new measurements yet. The tables in `docs/results.md` reproduce the Milestone 2 numbers from their committed JSON exactly. For example, the final model on test has single-step PSNR 40.29 ± 0.40 dB (copy-last 34.63), orders 41/41 branches and matches 221/494 hits and 2/37 deaths.
-- Figures: `docs/figures/final_horizon_test.png` (copy-last, M1, R0 ×3, X1, final) and `docs/figures/final_horizon_val.png` (copy-last, R0, X1 for now).
+Discovery jobs ran on 2026-11-30 (one L40S each; commit `d1db010`). `final_report.py write` filled every table in `docs/results.md`, and `check` passes.
+
+- **Validation rollouts** (`data/eval`, 64 trajectories, T=200; `results/cp6/rollouts/`), PSNR dB / LPIPS:
+
+  | Model | h=1 | h=10 | h=50 | h=200 |
+  |---|---|---|---|---|
+  | Final, Euler N=2 | 45.55 / 0.0017 | 36.78 / 0.0062 | 22.63 / 0.0336 | 16.56 / 0.1204 |
+  | Final, Euler N=10 | 36.88 / 0.0029 | 31.96 / 0.0074 | 22.02 / 0.0323 | 17.00 / **0.0984** |
+  | CP4 aug-on (small) | 36.23 / 0.0060 | 27.31 / 0.0175 | 22.68 / 0.0350 | 17.67 / 0.1172 |
+
+  N=2 is best to h≈10. All three are level at h=50. N=10 has the lowest LPIPS at h=200, the same pattern as the CP4 `small` model (D11). N=10 SSIM is 0.76 at h=1 vs 0.97 for N=2 (background speckle).
+- **Speed** (`results/cp6/bench/`, batch 1, Euler; L40S / node CPU, frames/s):
+  - N=1: 277.5 / 15.4
+  - N=2: 130.1 / 7.8
+  - N=3: 92.4 / 5.6
+  - N=5: 63.7 / 3.4
+  - N=10: 28.8 / 1.7
+
+  Teacher-forced PSNR is 41.0 dB at N=1 and 2, falling to 34.9 at N=10. Only N=1 is real time (15 Hz) on CPU.
+- **Failure gallery** (`docs/figures/final_gallery*.png`, `final_gallery.json`), rates for horizons 1-10 / 11-50 / 51-200:
+  - aliens vanished: 11.1% / 35.2% / 37.1%
+  - aliens hallucinated: 1.1% / 16.8% / 34.4%
+  - player laser missed: 9.4% / 22.3% / 70.9%
+  - phantom laser: 1.2% / 6.3% / 11.4%
+
+  The model drops aliens before it invents them, and long rollouts mostly lose the player's laser.
+- Milestone 2 tables are reproduced unchanged. For example, final model on test: single-step 40.29 ± 0.40 dB (copy-last 34.63), 41/41 branches ordered, 221/494 hits and 2/37 deaths matched.
+- Figures: `docs/figures/final_horizon_test.png`, `docs/figures/final_horizon_val.png` (now with final N=2, N=10 and CP4 aug).
 
 **For Syed (Discovery, from the repo root on this branch or after the merge).** The prerequisites are the same as for CP6-C:
 - `<scratch>/data/{eval,full}`;
