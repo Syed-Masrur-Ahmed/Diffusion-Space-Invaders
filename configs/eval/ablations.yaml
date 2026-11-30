@@ -1,0 +1,33 @@
+# CP6-C ablations (ROADMAP CP6-C): training runs, evals and report, driven by scripts/run_ablations.py.
+#   python scripts/run_ablations.py submit --config configs/eval/ablations.yaml --set data_root=<scratch>/data --dry-run
+#   python scripts/run_ablations.py eval --config configs/eval/ablations.yaml --only steps     # what each eval job runs
+#   python scripts/run_ablations.py report --config configs/eval/ablations.yaml
+data_root: data             # holds debug/, eval/ and full/ (Discovery: <scratch>/data)
+runs_dir: runs              # training runs <stamp>_ablate_*, as train.py writes them
+out_dir: runs/ablations     # eval outputs: <out_dir>/<ablation>/<eval>/<variant>/
+figures_dir: docs/figures   # report: ablation_results.md and ablation_<ablation>.png
+final_ckpt: runs/20261118-0501_final/checkpoints/ckpt_last.pt          # CP5-B final model (base, data/full)
+cp4_aug_ckpt: runs/20261117-0431_debug_aug/checkpoints/ckpt_last.pt     # CP4-B aug-on: K=4, shared
+cp4_noaug_ckpt: runs/20261117-0431_debug_noaug/checkpoints/ckpt_last.pt # CP4-B aug-off
+idm: runs/idm/idm.pt        # CP5-A inverse dynamics model; null skips the IDM metrics
+train_step_file: ckpt_0050000.pt  # a finished ablate_* run (train.steps 50k)
+num_steps: 2                # D11 Euler steps, for every eval except the steps sweep (CP4 checkpoints store 3)
+cfg_scale: 1                # D11 CFG weight, for every eval except the CFG sweep
+steps: [1, 2, 3, 5, 10]     # sampling-steps sweep on the final model
+weights: [1, 1.5, 2, 3]     # CFG sweep on the final model (CP5-C weights)
+evals: [rollouts, sensitivity, counterfactual]
+table_horizons: [1, 10, 50, 100]
+rollouts:                   # --set overrides for scripts/eval_rollouts.py (configs/eval/rollouts.yaml)
+  T: 100
+  n: 64
+  n_videos: 0
+sensitivity:                # --set overrides for scripts/action_sensitivity.py (configs/eval/action_sensitivity.yaml)
+  n: 64
+counterfactual:             # --set overrides for scripts/eval_counterfactual.py (configs/eval/counterfactual.yaml)
+  n: 64
+  calibrate: false          # the detector calibration does not depend on the model
+slurm:
+  partition: gpuq
+  gres: gpu:nvidia_l40s:1
+  train_time: "06:00:00"    # a 50k-step small run takes ~2.4 h on one L40S
+  eval_time: "03:00:00"     # one job per ablation runs all of its evals
