@@ -293,7 +293,8 @@ on `data/full` with one change; jobs in `scripts/slurm/m2_runs.sh`.
 - **Context length is the main CP6 finding.** The `small` model with K=8 (50k steps, `data/debug`) beats K=4 by
   +5 dB single-step and +7 dB rollout PSNR at h=50 (LPIPS 0.011 vs 0.035). It also beats the K=4 final `base`
   model in rollouts. It is not a leak (0% capped windows, val loss only ~30% lower). The grids show K=4 cannot
-  tell which alien march/animation pose comes next, and K=8 mostly can. One seed. See open questions.
+  tell which alien march/animation pose comes next, and K=8 mostly can. A second seed (2026-12-01) reproduces it.
+  See open questions.
 - The final model fails mostly by losing the player's laser (missed in 71% of real-laser frames at h=51-200) and
   by dropping aliens (vanished in 11% of frames at h ≤ 10, 37% at h=51-200).
 - `tests/test_ablations.py::test_submit_trains_then_evaluates_with_dependencies` fails when the repo path
@@ -358,9 +359,9 @@ on `data/full` with one change; jobs in `scripts/slurm/m2_runs.sh`.
 - Discovery: partition `gpuq`; Python 3.13 via uv (there is no 3.13 module). Time limit 5
   days. GPUs: `nvidia_l40s` (48 GB, 8 per node) and `nvidia_a100_80gb_pcie_3g.40gb` MIG
   slices (4). A 50k-step `small` run takes ~2.4 h on one L40S (~385 samples/s).
-- **K=8 on the `base` model?** CP6-C K=8 beats K=4 by +5 dB single-step and +7 dB at h=50 on `small` (one seed).
-  Options: a second `small` K=8 seed (~2.4 h), then a `base` K=8 run (~42 h at 200k steps, more with 9-frame
-  windows) or a K=8 fine-tune of the final model. The demo, web export and D23 assume K=4.
+- **K=8 on the `base` model?** CP6-C K=8 beats K=4 by +4-5 dB single-step and +7 dB at h=50 on `small`, at both
+  seeds 0 and 1 (`k8_seed.sh`; seed-to-seed spread ≤ 1.3 dB). Options: a `base` K=8 run (~42 h at 200k steps,
+  more with 9-frame windows) or a K=8 fine-tune of the final model. The demo, web export and D23 assume K=4.
 - Human play (target ≥ 1 hour total): not recorded yet; now a CP6 test set, not training
   data (D23). `play_record.py` exists (CP3-A).
 - Intel Macs: PyTorch has no Intel-Mac wheels that support Python 3.13 (CP1-A used 3.12 +
@@ -407,6 +408,7 @@ The integrator adds rows at each checkpoint.
 | 2026-11-30 | CP6 | **Failure gallery**, final model, horizons 1-10 / 11-50 / 51-200: aliens vanished 11.1/35.2/37.1%, hallucinated 1.1/16.8/34.4%, player laser missed 9.4/22.3/70.9%, phantom laser 1.2/6.3/11.4%. Figures: `docs/figures/final_gallery_{drift,aliens,laser}.png`. |
 | 2026-11-30 | CP6 | **Ablations** (`docs/figures/ablation_results.md`, `data/eval` rollouts T=100, PSNR h=50 / LPIPS h=100). Context length (`small`, `data/debug`): K=1 21.41 / 0.070, K=4 22.72 / 0.064, **K=8 30.07 / 0.040**. Context noise: off 16.59 / 0.131, `shared` 22.72 / 0.064, `per_frame` 22.57 / 0.057. Steps (final): N=1/2/3/5/10 23.44/23.72/23.15/22.87/22.55, LPIPS 0.064/0.063/0.060/0.064/0.062. CFG (final) w=1/1.5/2/3: 23.72/23.83/23.67/22.38, ordered 34/35/35/36 of 36, fire 0.599/0.583/0.552/0.521. CP5-C counterfactual numbers reproduced. |
 | 2026-12-01 | CP6 | **K=8 single-step check** (`k8_check.sbatch`, 2,048 `data/debug` val targets at step ≥ 60, the same targets for every K, N=2), PSNR / SSIM / LPIPS: copy-last 33.94 / 0.966 / 0.0121, K=1 33.94 / 0.831 / 0.0110, K=4 37.13 / 0.889 / 0.0078, **K=8 42.18 / 0.941 / 0.0034**; 0% at the PSNR cap. Val loss 47k-50k mean: K=1 0.00148, K=4 0.00156, K=8 0.00108. Results in `results/cp6/k8_check/`. |
+| 2026-12-01 | CP6 | **K=8 second seed** (`k8_seed.sh`, seed 1 for K=4 and K=8, `small`, `data/debug`, 50k steps; N=2, w=1). Single-step PSNR / LPIPS (same 2,048 targets): K=4 37.13 / 0.0078 (seed 0), 38.39 / 0.0082 (seed 1); K=8 42.18 / 0.0034, 42.05 / 0.0034. Rollouts (`data/eval`, T=100), PSNR h=10 / h=50 / h=100, LPIPS h=50 / h=100: K=4 29.35 / 22.72 / 19.49, 0.035 / 0.064 (seed 0), 28.52 / 22.41 / 19.23, 0.035 / 0.067 (seed 1); **K=8 35.36 / 30.07 / 24.15, 0.011 / 0.040 (seed 0), 36.03 / 29.82 / 23.20, 0.013 / 0.045 (seed 1)**. The K=8 gain holds across seeds. Results in `results/cp6/k8_seed/` once copied. |
 | 2026-12-01 | CP6 | Fast suite 403 passed, 1 failed (`test_ablations.py` quoting test; fails only when the repo path has spaces) after merging A, B, C and `web/feasibility` (370 → 382 → 401 → 404 tests). `slow or network or env or gpu` 30 passed, 1 skipped (no CUDA) (macOS arm64, CPU, Python 3.13.2, ale-py 0.12.1). |
 
 ---

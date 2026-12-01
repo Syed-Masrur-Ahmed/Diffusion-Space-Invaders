@@ -85,7 +85,7 @@ Rollouts below are `data/eval`, T=100, as PSNR dB / LPIPS.
   - The loss drop is ~30%, not a collapse.
   - The grids show K=8 occasionally drawing the wrong alien pose sharply.
 
-  What the grids show: K=4's errors are the alien animation pose (it blends the two march poses), and K=8 mostly gets it right. The march and animation cycle is longer than 4 agent steps, so 4 frames often cannot show its phase. One seed only; the +5 dB single-step and +7 dB h=50 gaps are far beyond seed noise (~1 dB).
+  What the grids show: K=4's errors are the alien animation pose (it blends the two march poses), and K=8 mostly gets it right. The march and animation cycle is longer than 4 agent steps, so 4 frames often cannot show its phase. A second seed (`scripts/slurm/k8_seed.sh`, 2026-12-01) reproduces it: K=8 seed 1 scores 42.05 dB single-step and 29.82 dB at h=50, against 38.39 and 22.41 for K=4 seed 1. The seed-to-seed spread (≤ 1.3 dB) is much smaller than the K=8 gain.
 - **Context noise:** off collapses at long horizons (h=50: 16.59 / 0.080). `shared` (22.72 / 0.035) and `per_frame` (22.57 / 0.032) are equal within CI; `per_frame` is slightly ahead at h=100 (0.057 vs 0.064 LPIPS), within seed noise. Keep `shared` (D22).
 - **Steps** (final model):
 
