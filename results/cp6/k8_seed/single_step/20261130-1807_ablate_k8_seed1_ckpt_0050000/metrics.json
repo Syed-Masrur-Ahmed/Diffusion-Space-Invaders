@@ -1,0 +1,39 @@
+{
+  "model": "runs/20261130-1807_ablate_k8_seed1/checkpoints/ckpt_0050000.pt",
+  "split": "val",
+  "n": 2048,
+  "val_windows": 25954,
+  "min_step": 60,
+  "eligible_windows": 24186,
+  "dataset_dirs": [
+    "/dartfs-hpc/scratch/f0079km/wm/data/debug"
+  ],
+  "K": 8,
+  "C": 3,
+  "num_steps": 2,
+  "cfg_scale": 1,
+  "seed": 0,
+  "device": "cuda",
+  "seconds": 6.557731352979317,
+  "metrics": {
+    "psnr": {
+      "mean": 42.05113966111094,
+      "std": 5.200952663050395,
+      "ci95": 0.22525476992123147,
+      "n": 2048,
+      "capped_fraction": 0.0
+    },
+    "ssim": {
+      "mean": 0.9359463326982222,
+      "std": 0.028111507349896644,
+      "ci95": 0.0012175175454348524,
+      "n": 2048
+    },
+    "lpips": {
+      "mean": 0.003351655811751897,
+      "std": 0.01477746876799368,
+      "ci95": 0.0006400164629455207,
+      "n": 2048
+    }
+  }
+}
