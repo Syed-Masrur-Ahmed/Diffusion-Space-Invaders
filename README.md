@@ -42,10 +42,6 @@ bash setup.sh && source .venv/bin/activate
 ```
 
 Then install PyTorch for your machine from [pytorch.org](https://pytorch.org/get-started/locally/).
-Everything runs on CPU, just slowly.
-
-On macOS, keep the repo outside iCloud-synced folders: iCloud hides files in `.venv`, and imports of `wm`
-then fail.
 
 ## Usage
 
