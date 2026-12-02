@@ -57,15 +57,14 @@ Every script takes `--config <yaml>` and `--set key=value` overrides. Configs ar
 python scripts/play_real.py --fps 8
 ```
 
-**Play inside the world model locally.** This needs a checkpoint and the debug dataset (the starting
-scenarios come from it). The Milestone 1 model is available:
-[checkpoint (224 MB)](https://drive.google.com/file/d/1bpBC0tTF5uZGqE2Mz3wMtQYqJqwFfAKY/view?usp=sharing),
-and [`data/debug`](https://drive.google.com/file/d/1SRgxvCyY3Drwo1DSyvv34Q1z6UBD5LgD/view?usp=drive_link)
-(740 MB, unpack so the shards are at `data/debug/shard_w*.h5`).
+**Play inside the world model locally.** Download the final model and the debug dataset (the starting
+scenarios come from it: [`data/debug`](https://drive.google.com/file/d/1SRgxvCyY3Drwo1DSyvv34Q1z6UBD5LgD/view?usp=drive_link),
+740 MB, unpack so the shards are at `data/debug/shard_w*.h5`).
 
 ```bash
-python scripts/play_model.py --ckpt runs/20261105-0558_debug_small/checkpoints/ckpt_last.pt
-python scripts/play_model.py --ckpt <checkpoint> --side-by-side --hz 8   # the real game next to it
+hf download Syed-Masrur-Ahmed/diffusion-space-invaders-demo k8/final_k8.pt --local-dir models
+python scripts/play_model.py --ckpt models/k8/final_k8.pt --set num_steps=1   # 1 step is faster, same quality
+python scripts/play_model.py --ckpt models/k8/final_k8.pt --side-by-side --hz 8   # the real game next to it
 ```
 
 **Collect data, train, evaluate:**
@@ -91,6 +90,21 @@ python scripts/export_onnx.py --ckpt <checkpoint> --out web/models/final_1step.o
     --scenarios demo/scenarios.json
 python web/serve.py
 ```
+
+## Model weights
+
+The final model is on [Hugging Face](https://huggingface.co/Syed-Masrur-Ahmed/diffusion-space-invaders-demo):
+`k8/final_k8.pt` (PyTorch, EMA weights and config) and `k8/final_1step_fp16.onnx` (the browser version).
+In Python:
+
+```python
+from wm.inference import WorldModel
+model = WorldModel.from_checkpoint("models/k8/final_k8.pt")
+frame = model.predict_next(context, actions)   # (B,8,3,84,84) and (B,8) → (B,3,84,84), pixels in [-1, 1]
+```
+
+`actions[:, -1]` is the key pressed on the newest frame. Actions are `NOOP, FIRE, RIGHT, LEFT, RIGHTFIRE,
+LEFTFIRE` (0-5).
 
 ## Repository layout
 
@@ -118,6 +132,10 @@ pytest -m "slow or network or env"                 # longer tests that need ALE 
 ## Team
 
 Radiant Descent: Syed Masrur Ahmed, Aunonto Rahman, Michael Dai. Training ran on Dartmouth's Discovery cluster.
+
+## License
+
+MIT, see [LICENSE](LICENSE). This covers the code and the trained weights, not the Atari game.
 
 ## References
 

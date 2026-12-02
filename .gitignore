@@ -11,3 +11,4 @@ __pycache__/
 *.onnx
 /web/scenarios.json
 .DS_Store
+/models/
