@@ -48,14 +48,19 @@ evaluate() {
         --set num_steps=$n --set "out_dir=$OUT/rollouts/n$n/$(tag "$ckpt")"
     done
   done
-  [ -f "$OUT/counterfactual/metrics.json" ] || python scripts/eval_counterfactual.py \
-    --config configs/eval/counterfactual.yaml --models "${models[@]}" --set "dataset_dirs=[$DATA_ROOT/eval]" \
-    --set num_steps=2 --set "idm=$IDM_CKPT" --set "out_dir=$OUT/counterfactual"
+  # One call per K (eval_counterfactual.py needs one K per call). The branch rows are the same for every
+  # K <= min_step (32), so the two calls score the same branches, as in the CP6-C ablations.
+  [ -f "$OUT/counterfactual/k4/metrics.json" ] || python scripts/eval_counterfactual.py \
+    --config configs/eval/counterfactual.yaml --models "$SRC" --set "dataset_dirs=[$DATA_ROOT/eval]" \
+    --set num_steps=2 --set "idm=$IDM_CKPT" --set "out_dir=$OUT/counterfactual/k4"
+  [ -f "$OUT/counterfactual/k8/metrics.json" ] || python scripts/eval_counterfactual.py \
+    --config configs/eval/counterfactual.yaml --models "${models[@]:1}" --set "dataset_dirs=[$DATA_ROOT/eval]" \
+    --set num_steps=2 --set "idm=$IDM_CKPT" --set "out_dir=$OUT/counterfactual/k8"
   python - "$OUT" "$(tag "$SRC")" "$(tag "${models[1]}")" "$(tag "${models[2]}")" <<'EOF'
 import json, sys
 out, *tags = sys.argv[1:]
 load = lambda p: json.load(open(p))
-cf = load(f"{out}/counterfactual/metrics.json")["results"]
+cf = {**load(f"{out}/counterfactual/k4/metrics.json")["results"], **load(f"{out}/counterfactual/k8/metrics.json")["results"]}
 rollout = lambda n, t: next(iter(load(n == 2 and t == tags[0] and "results/cp6/rollouts/final_n2/metrics.json"
                                       or f"{out}/rollouts/n{n}/{t}/metrics.json")["models"].values()))["report"]
 print(f"\n{'model':34s} {'1-step PSNR':>11s} {'LPIPS':>7s} | {'N=2 PSNR h=10':>13s} {'h=50':>6s} {'h=200':>6s} "
