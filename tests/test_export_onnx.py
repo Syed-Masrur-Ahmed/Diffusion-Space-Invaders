@@ -1,5 +1,6 @@
 """Browser-demo export (scripts/export_onnx.py): the one-call frame graph matches WorldModel.predict_next."""
 
+import dataclasses
 import importlib.util
 from pathlib import Path
 
@@ -7,6 +8,7 @@ import numpy as np
 import pytest
 import torch
 
+from tests.fixtures import TinyDenoiserNet
 from tests.test_inference import C, H, K, W, inputs, run_config, write_ckpt, _random_net
 from wm.inference import WorldModel
 
@@ -68,3 +70,20 @@ def test_onnx_graph_matches_predict_next_in_fp32_and_fp16(model: WorldModel, tmp
         out = ort.InferenceSession(str(p), providers=["CPUExecutionProvider"]).run(None, feed)[0]
         assert out.dtype == np.float32 and out.shape == (1, C, H, W)
         np.testing.assert_allclose(out, ref, atol=atol)
+
+
+def test_main_exports_a_k8_checkpoint(tmp_path: Path):
+    """The D24 final model has K=8: the export builds its check inputs from the checkpoint's K."""
+    m = _script()
+    pytest.importorskip("onnxscript")
+    cfg = run_config()
+    cfg = dataclasses.replace(cfg, data=dataclasses.replace(cfg.data, K=8))
+    torch.manual_seed(0)
+    nets = [TinyDenoiserNet(C=C, K=8, hidden=8) for _ in range(2)]
+    ckpt = write_ckpt(tmp_path / "ckpt.pt", cfg, *nets)
+    out = tmp_path / "models/frame.onnx"
+    m.main(["--ckpt", str(ckpt), "--out", str(out), "--steps", "1"])
+    import onnx
+
+    shapes = {i.name: [d.dim_value for d in i.type.tensor_type.shape.dim] for i in onnx.load(str(out)).graph.input}
+    assert shapes["context"] == [1, 8 * C, H, W] and shapes["actions"] == [1, 8]

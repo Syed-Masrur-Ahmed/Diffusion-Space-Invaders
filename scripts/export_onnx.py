@@ -27,6 +27,7 @@ from torch import Tensor, nn
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from make_scenarios import load_scenario  # noqa: E402
+from wm.data.schema import NUM_ACTIONS  # noqa: E402
 from wm.diffusion.sampler import karras_sigmas  # noqa: E402
 from wm.inference import WorldModel  # noqa: E402
 
@@ -78,14 +79,14 @@ def check(path: Path, model: WorldModel, inputs: list[np.ndarray], seed_noise: i
           f"uint8 levels (mean {diff.mean() * 127.5:.4f}); onnxruntime CPU {n_time / (time.time() - t):.1f} frames/s")
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--ckpt", required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--steps", type=int, default=2, help="Euler steps baked into the graph")
     p.add_argument("--fp16", action="store_true", help="also write <out stem>_fp16.onnx")
     p.add_argument("--scenarios", type=Path, help="demo/scenarios.json, also exported for the browser")
-    args = p.parse_args()
+    args = p.parse_args(argv)
 
     model = WorldModel.from_checkpoint(args.ckpt, device="cpu", channels_last=False)
     K, C, H, W = model.K, model.C, model.H, model.W
@@ -98,7 +99,7 @@ def main() -> None:
         actions = torch.tensor([[*s.actions.tolist(), 2]])
     else:
         context = torch.rand(1, K * C, H, W, generator=torch.Generator().manual_seed(0)) * 2 - 1
-        actions = torch.tensor([[2, 3, 1, 4]])[:, :K]
+        actions = (torch.arange(K) % NUM_ACTIONS)[None]  # any K actions
     args.out.parent.mkdir(parents=True, exist_ok=True)
     torch.onnx.export(net, (noise, context, actions), args.out, input_names=["noise", "context", "actions"],
                       output_names=["frame"], opset_version=18, dynamo=True, external_data=False)

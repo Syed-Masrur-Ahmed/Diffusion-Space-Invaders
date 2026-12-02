@@ -367,10 +367,11 @@ on `data/full` with one change; jobs in `scripts/slurm/m2_runs.sh`.
 - Discovery: partition `gpuq`; Python 3.13 via uv (there is no 3.13 module). Time limit 5
   days. GPUs: `nvidia_l40s` (48 GB, 8 per node) and `nvidia_a100_80gb_pcie_3g.40gb` MIG
   slices (4). A 50k-step `small` run takes ~2.4 h on one L40S (~385 samples/s).
-- **K=8 demos and write-up.** D24 made `final_k8` the final model, but `docs/results.md`, the CP6-B demo
-  (`demo/scenarios.json`, 4 context frames) and the browser export (`final_1step_fp16.onnx`) are still K=4.
-  Re-export with `export_onnx.py --steps 1 --fp16`, regenerate the scenarios with 8 frames, upload both to Hugging
-  Face, and check `play_model.py` and `web/index.html` with K=8.
+- **K=8 demos and write-up.** D24 made `final_k8` the final model. The code handles K=8: `export_onnx.py`,
+  `play_model.py` and `web/index.html` take K from the checkpoint or `scenarios.json`, and `demo/scenarios.json`
+  picks the same rows for K=8. Still to do: export `final_k8` (`--steps 1 --fp16 --scenarios demo/scenarios.json`)
+  and upload `final_1step_fp16.onnx` and `scenarios.json` to the `k8/` folder of the Hugging Face repo, which the
+  page now loads from; measure its browser frames/s. `docs/results.md` still reports the K=4 model.
 - Human play (target ≥ 1 hour total): not recorded yet; now a CP6 test set, not training
   data (D23). `play_record.py` exists (CP3-A).
 - Intel Macs: PyTorch has no Intel-Mac wheels that support Python 3.13 (CP1-A used 3.12 +

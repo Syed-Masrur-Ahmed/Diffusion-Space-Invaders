@@ -2,7 +2,7 @@
 # python scripts/make_scenarios.py --config configs/demo/scenarios.yaml
 dataset_dirs: [data/debug]  # downloadable (README); seeds disjoint from data/full, so the final model never saw
                             # these games. data/eval never gets below 12 aliens, so it has no few_invaders rows.
-K: 4                        # context frames per scenario (the final model's K)
+K: 8                        # context frames per scenario (the final model's K, D24); K=4 picks the same rows
 per_type: 2                 # scenarios per type, from different episodes spread over the dataset
 min_future: 30              # the episode must go on for this many steps after the scenario row (side-by-side mode)
 fresh_step: 32              # fresh_game starts here: past the game's start-up steps after reset

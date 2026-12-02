@@ -63,7 +63,8 @@ All measured in Chrome on an Apple M1 laptop.
 None.
 
 ## Follow-ups
-- **Re-exporting the assets:** when the model or scenarios change, re-run `export_onnx.py --steps 1 --fp16 --scenarios demo/scenarios.json` and upload `final_1step_fp16.onnx` and `scenarios.json` to the top level of the Hugging Face repo.
+- **Re-exporting the assets:** when the model or scenarios change, re-run `export_onnx.py --steps 1 --fp16 --scenarios demo/scenarios.json` and upload `final_1step_fp16.onnx` and `scenarios.json` to the Hugging Face repo. Use a new folder for a new model, so browsers do not reuse a cached old model with new scenarios.
+- **K=8 (D24, 2026-12-02):** the page now loads from the `k8/` folder of the Hugging Face repo, and its text says eight frames. `export_onnx.py` takes K from the checkpoint (a K=8 test was added), and the scenario rows are the same for K=8. The K=4 files stay at the top level of the repo.
 - **Browsers without WebGPU** fall back to the WASM CPU backend, which runs about 3 frames/s even on the smaller M1 model. Safari and Firefox support is untested.
   - On GitHub Pages it is slower still. Pages cannot send the COOP/COEP headers, so the page is not cross-origin isolated and the WASM fallback runs on 1 thread (`ort.env.wasm.numThreads`), not 8.
 - **Integrator:** add a status-board row and a results-log row to the ROADMAP for this work.
