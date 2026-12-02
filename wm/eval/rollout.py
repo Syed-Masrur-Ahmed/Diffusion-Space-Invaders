@@ -1,4 +1,4 @@
-"""Autoregressive rollouts and per-horizon metrics (ROADMAP 4.11). Owned by CP4-A."""
+"""Autoregressive rollouts and per-horizon metrics."""
 
 from dataclasses import dataclass
 from pathlib import Path

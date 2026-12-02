@@ -1,4 +1,4 @@
-"""Rollout tests (ROADMAP 4.11, CP4-A): alignment fixtures on encoded fake shards, plots, videos, the script."""
+"""Rollout tests: alignment fixtures on encoded fake shards, plots, videos, the script."""
 
 import csv
 import dataclasses

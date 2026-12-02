@@ -1,5 +1,5 @@
 #!/bin/bash
-# CP6-C K=8 check: teacher-forced single-step metrics for copy-last, K=1, K=4 and K=8 on the same data/debug val
+# K=8 check: teacher-forced single-step metrics for copy-last, K=1, K=4 and K=8 on the same data/debug val
 # targets (min_step 60 makes the target set independent of K). Run from the repo root:
 #
 #   sbatch scripts/slurm/k8_check.sbatch     # results in runs/k8_check/<model>/; committed copies in results/cp6/k8_check/

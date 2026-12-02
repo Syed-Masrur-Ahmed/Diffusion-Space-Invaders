@@ -1,10 +1,10 @@
-"""CP6-A failure-case gallery: drift, vanished or hallucinated aliens, and laser errors in model rollouts.
+"""Failure-case gallery: drift, vanished or hallucinated aliens, and laser errors in model rollouts.
 
     python scripts/final_gallery.py --config configs/eval/final.yaml \
         --set gallery.model=runs/20261118-0501_final/checkpoints/ckpt_last.pt
 
 Rolls the model out on the eval trajectories exactly as eval_rollouts.py does (same episodes, rows, seed), scores
-every generated frame against the real one with the E9 and CP5-A pixel detectors, and shows the worst cases:
+every generated frame against the real one with the E9 and controllability pixel detectors, and shows the worst cases:
 - drift: the trajectories with the highest mean LPIPS, at fixed horizons;
 - aliens: the frames whose alien count is furthest below (vanished) or above (hallucinated) the real one;
 - laser: the earliest frames where the real game shows a laser in the launch zone and the model does not

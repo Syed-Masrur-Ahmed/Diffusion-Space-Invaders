@@ -10,3 +10,4 @@ __pycache__/
 # browser demo assets: hosted on Hugging Face, made by scripts/export_onnx.py
 *.onnx
 /web/scenarios.json
+.DS_Store

@@ -1,4 +1,4 @@
-# Debug training set (ROADMAP CP2-A): ~500k agent steps.
+# Debug training set: ~500k agent steps.
 # python scripts/collect.py --config configs/data/debug.yaml --workers 4
 out_dir: data/debug
 resolution: 84          # D10

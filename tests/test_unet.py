@@ -1,4 +1,4 @@
-"""Tests for the denoiser U-Net (ROADMAP 4.7, CP3-C)."""
+"""Tests for the denoiser U-Net."""
 
 import time
 from pathlib import Path

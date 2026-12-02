@@ -1,4 +1,4 @@
-"""Metric-vs-horizon plots and rollout videos (ROADMAP 4.11). Owned by CP4-A."""
+"""Metric-vs-horizon plots and rollout videos."""
 
 from pathlib import Path
 

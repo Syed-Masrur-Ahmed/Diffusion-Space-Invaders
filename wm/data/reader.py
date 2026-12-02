@@ -1,4 +1,4 @@
-"""HDF5 shard reader (ROADMAP 4.4, [FROZEN])."""
+"""HDF5 shard reader."""
 
 from pathlib import Path
 from typing import Any
@@ -50,7 +50,7 @@ class ShardReader:
 
     @property
     def attrs(self) -> dict[str, Any]:
-        """File attributes (4.4)."""
+        """File attributes."""
         if self._attrs is None:
             self._attrs = dict(self._file.attrs)
         return self._attrs

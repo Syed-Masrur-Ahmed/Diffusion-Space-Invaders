@@ -1,5 +1,5 @@
 #!/bin/bash
-# Evaluation or benchmark job on Discovery (ROADMAP 4.15): runs the command in $CMD on one GPU.
+# Evaluation or benchmark job on Discovery: runs the command in $CMD on one GPU.
 # Partition, GPU type, time limit and account are passed on the sbatch command line. Run from
 # the repo root.
 #

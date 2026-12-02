@@ -1,5 +1,5 @@
 #!/bin/bash
-# Submit the CP5-B final run as a chain of train.sbatch jobs (ROADMAP CP5-B, 4.15).
+# Submit the final K=4 run as a chain of train.sbatch jobs.
 # Each job after the first waits for the previous one (afterany) and resumes ckpt_last.pt;
 # a job that starts after the run reached train.steps exits at once. Run from the repo root.
 #

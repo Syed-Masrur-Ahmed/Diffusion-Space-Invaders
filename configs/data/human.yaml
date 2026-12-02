@@ -1,4 +1,4 @@
-# Human play recorded with scripts/play_record.py (ROADMAP CP3-A).
+# Human play recorded with scripts/play_record.py.
 # python scripts/play_record.py --config configs/data/human.yaml [--hz 15]
 out_dir: data/human
 resolution: 84          # D10

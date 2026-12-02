@@ -1,4 +1,4 @@
-"""CP5-A: pixel detectors, counterfactual metrics, inverse dynamics model, and the eval scripts."""
+"""Pixel detectors, counterfactual metrics, inverse dynamics model, and the eval scripts."""
 
 import importlib.util
 import json
@@ -348,7 +348,7 @@ def test_eval_counterfactual_end_to_end(real_dir, tmp_path):
     assert list(result["results"]) == ["real", "copy_last", "run_ckpt_last@ctx0"]
     assert len(result["branches"]) == 2 and all(b["laser_idle"] and b["t"] >= 40 for b in result["branches"])
     copy_last, real = result["results"]["copy_last"], result["results"]["real"]
-    assert copy_last["ordering_accuracy"] == 0.0  # the roadmap's expected copy-last result
+    assert copy_last["ordering_accuracy"] == 0.0  # expected: copy-last ignores actions
     assert real["ordering_accuracy"] == 1.0 and copy_last["ordering_accuracy_real_ordered"] == 0.0
     assert all(v == 0 for v in copy_last["dx_per_step"].values())
     assert real["dx_per_step"]["LEFT"] < 0 < real["dx_per_step"]["RIGHT"]

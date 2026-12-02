@@ -1,4 +1,4 @@
-"""CP3-B trainer tests: overfitting, exact resume, action dropout, checkpoints, dry run, signals."""
+"""Trainer tests: overfitting, exact resume, action dropout, checkpoints, dry run, signals."""
 
 import os
 import signal
@@ -153,7 +153,7 @@ def _final_states(runs_dir: Path) -> dict:
 
 
 # workers=2 is slow only because each persistent worker with an open HDF5 file takes ~5 s to
-# shut down (torch's join timeout, then terminate); see progress/cp3-B.md.
+# shut down (torch's join timeout, then terminate).
 @pytest.mark.parametrize("workers", [0, pytest.param(2, marks=pytest.mark.slow)])
 def test_resume_equals_straight_run(tmp_path, fake_data, workers):
     """10 steps, save, resume to 20 equals 20 straight steps (crosses epochs; resume is mid-epoch)."""

@@ -1,4 +1,4 @@
-"""Keyboard-to-action mapping shared by the play, record, and demo scripts (ROADMAP 4.1)."""
+"""Keyboard-to-action mapping shared by the play, record, and demo scripts."""
 
 # action -> (move, fire), with move 0=none, 1=right, 2=left
 ACTION_TO_MOVE_FIRE = {0: (0, 0), 1: (0, 1), 2: (1, 0), 3: (2, 0), 4: (1, 1), 5: (2, 1)}

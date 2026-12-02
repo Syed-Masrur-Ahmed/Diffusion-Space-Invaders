@@ -1,4 +1,4 @@
-"""Sample grids for single-step evaluation. Owned by CP3-A."""
+"""Sample grids for single-step evaluation."""
 
 from pathlib import Path
 

@@ -1,4 +1,4 @@
-"""Training windows over HDF5 shards (ROADMAP 4.5, [FROZEN]). Implemented by CP2-B."""
+"""Training windows over HDF5 shards."""
 
 import functools
 import random
@@ -36,7 +36,7 @@ def is_val_episode(shard_name: str, episode_uid: int, val_fraction: float) -> bo
 
 
 class WindowDataset(Dataset):
-    """K context frames and actions plus the target frame, split by episode (4.5)."""
+    """K context frames and actions plus the target frame, split by episode."""
 
     def __init__(self, dataset_dirs: list[str | Path], K: int, split: str, grayscale: bool = False,
                  val_fraction: float = 0.05, seed: int = 0, *, in_memory: bool = False) -> None:

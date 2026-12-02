@@ -1,4 +1,4 @@
-"""Counterfactual action programs on the real emulator and on a world model (ROADMAP CP5-A).
+"""Counterfactual action programs on the real emulator and on a world model.
 
 A branch is a row t of an eval episode. The model starts from the real context f_{t-K+1}..f_t
 with actions a_{t-K+1}..a_{t-1} and then follows a constant action program, so its first frame
@@ -22,11 +22,11 @@ from wm.eval.rollout import rollout
 from wm.inference import WorldModelProtocol
 
 PROGRAMS = ("NOOP", "LEFT", "RIGHT", "FIRE", "LEFTFIRE", "RIGHTFIRE")  # constant action programs
-# Player laser y (found in CP5-A): LASER_IDLE when no player shot is in flight, otherwise it falls
+# Player laser y: LASER_IDLE when no player shot is in flight, otherwise it falls
 # by 4 per agent step from ~85. Used only to choose which branches test the fire response.
 PLAYER_LASER_Y = 85
 LASER_IDLE = 246
-# RAM player x (wm.data.ram.PLAYER_X) runs from 35 at the left wall to 117 at the right (CP2-A, CP5-A);
+# RAM player x (wm.data.ram.PLAYER_X) runs from 35 at the left wall to 117 at the right;
 # 8 units is ~4 px at 84, so from a ready row both LEFT and RIGHT can move the player > 2 px from NOOP.
 PLAYER_RAM_X_RANGE = (35, 117)
 WALL_CLEARANCE = 8

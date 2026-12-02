@@ -1,4 +1,4 @@
-"""CP6-A: the tables and horizon figures of docs/results.md, built from committed result files.
+"""The tables and horizon figures of docs/results.md, built from committed result files.
 
     python scripts/final_report.py write --config configs/eval/final.yaml   # fill the tables, draw the figures
     python scripts/final_report.py check --config configs/eval/final.yaml   # exit 1 if a table is stale
@@ -92,7 +92,7 @@ def rollout_table(rows: dict[str, str], metric: str, horizons: list[int]) -> str
 
 
 def counterfactual_table(rows: dict[str, str]) -> str:
-    """CP5-A controllability: ordered branches, displacement per step, fire response, IDM agreement."""
+    """Controllability: ordered branches, displacement per step, fire response, IDM agreement."""
     header = ["Model", "Ordered branches", "Δx LEFT", "Δx NOOP", "Δx RIGHT", "Fire response (no-fire)",
               "IDM move", "IDM fire"]
     out = []
@@ -184,8 +184,9 @@ def tables(cfg: dict) -> dict[str, str]:
     """{marker name: markdown table} for every table in results.md."""
     hs = list(cfg["horizons"])
     out = {"single_step_test": single_step_table(cfg["single_step_test"]),
-           "single_step_val": single_step_table(cfg["single_step_val"])}
-    for split in ("test", "val"):
+           "single_step_val": single_step_table(cfg["single_step_val"]),
+           "single_step_k8": single_step_table(cfg["single_step_k8"])}
+    for split in ("test", "val", "k8"):
         for metric in ("psnr", "ssim", "lpips"):
             out[f"rollouts_{split}.{metric}"] = rollout_table(cfg[f"rollouts_{split}"], metric, hs)
     out["counterfactual_test"] = counterfactual_table(cfg["counterfactual_test"])

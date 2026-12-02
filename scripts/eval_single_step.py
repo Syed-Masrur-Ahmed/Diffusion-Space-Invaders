@@ -1,4 +1,4 @@
-"""Teacher-forced single-step metrics on the val split (ROADMAP 4.11, CP3-A).
+"""Teacher-forced single-step metrics on the val split.
 
     python scripts/eval_single_step.py --config configs/eval/single_step.yaml --model copy_last --n 2048
     python scripts/eval_single_step.py --config configs/eval/single_step.yaml --model runs/<run>/checkpoints/ckpt_last.pt

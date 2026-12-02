@@ -1,4 +1,4 @@
-"""Dataset coverage statistics: what game situations a collected dataset contains (ROADMAP CP2-A).
+"""Dataset coverage statistics: what game situations a collected dataset contains.
 
 Per-frame quantities come from stored RAM (verified addresses in `wm.data.ram`), the stored
 `lives`, and two pixel heuristics on the stored model frames: UFO colour in the top band and
@@ -16,12 +16,12 @@ from wm.data.reader import ShardReader, list_shards
 from wm.data.schema import END_TERMINATED
 
 RAW_HEIGHT = 210
-UFO_RGB = (151, 25, 122)  # magenta; calibrated on raw frames (progress/cp2-A.md)
+UFO_RGB = (151, 25, 122)  # magenta; calibrated on raw frames
 SHIELD_RGB = (181, 83, 40)
 UFO_RAW_ROWS = (0, 31)  # above the first alien row
 SHIELD_RAW_ROWS = (157, 185)
 
-# Coverage targets (ROADMAP CP2-A task 6): name -> (minimum, is a fraction of frames).
+# Coverage targets: name -> (minimum, is a fraction of frames).
 TARGETS = {
     "frames with <= 6 invaders left": (0.05, True),
     "wave transitions": (50, False),

@@ -1,4 +1,4 @@
-"""Inference API (ROADMAP 4.10, [FROZEN]): load a training checkpoint and predict the next frame."""
+"""Inference API: load a training checkpoint and predict the next frame."""
 
 import contextlib
 import dataclasses
@@ -44,7 +44,7 @@ def _channels_last_inputs(module: nn.Module, args: tuple) -> tuple:
 def _split_action_input(config: dict) -> tuple[dict, str]:
     """Copy of a train config with `model.action_input` removed, and that value (default adagn).
 
-    ModelSection does not have the field, so `from_dict` would reject it. CP4 checkpoints omit
+    ModelSection does not have the field, so `from_dict` would reject it. Older checkpoints omit
     it and stay on the AdaGN U-Net. A checkpoint that records `adagn+planes` still loads.
     """
     model = dict(config["model"])
@@ -94,7 +94,7 @@ class WorldModel(WorldModelProtocol):
     def from_checkpoint(cls, path: str | Path, device: str | torch.device | None = None,
                         use_ema: bool = True, compile: bool = False, *, channels_last: bool = True,
                         amp_dtype: torch.dtype | None = None) -> "WorldModel":
-        """Load a model from a training checkpoint (4.12); `use_ema` picks `ema` over `model` weights.
+        """Load a model from a training checkpoint; `use_ema` picks `ema` over `model` weights.
 
         Positional arguments are the frozen 4.10 signature. `channels_last` (default) and `amp_dtype`
         (None, float16, or bfloat16) are keyword-only. Autocast is internal: `predict_next` still

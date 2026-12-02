@@ -1,4 +1,4 @@
-"""Sampler speed and single-step quality (ROADMAP CP4-C).
+"""Sampler speed and single-step quality.
 
     python scripts/bench_sampling.py --config configs/eval/bench_sampling.yaml \
         --set model=runs/<run>/checkpoints/ckpt_last.pt

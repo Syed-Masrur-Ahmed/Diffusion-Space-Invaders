@@ -1,4 +1,4 @@
-"""Record human Space Invaders play into HDF5 shards (ROADMAP 4.4, CP3-A).
+"""Record human Space Invaders play into HDF5 shards.
 
     python scripts/play_record.py --config configs/data/human.yaml [--hz 15] [--scale 3]
 

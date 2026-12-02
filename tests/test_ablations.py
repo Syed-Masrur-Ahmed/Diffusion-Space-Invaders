@@ -1,8 +1,9 @@
-"""CP6-C: ablation training configs, the eval plan and submission, and the report (scripts/run_ablations.py)."""
+"""Ablation training configs, the eval plan and submission, and the report (scripts/run_ablations.py)."""
 
 import dataclasses
 import importlib.util
 import json
+import shlex
 from pathlib import Path
 
 import pytest
@@ -23,7 +24,7 @@ from wm.train.trainer import DataSection, ModelSection, RunConfig, TrainSection,
 REPO = Path(__file__).resolve().parents[1]
 AUG_YAML = REPO / "configs/train/debug_aug.yaml"
 ABLATIONS_YAML = REPO / "configs/eval/ablations.yaml"
-TRAIN_CHANGES = {  # each ablation run is debug_aug.yaml (CP4-B aug-on) with `name` and exactly this change
+TRAIN_CHANGES = {  # each ablation run is debug_aug.yaml with `name` and exactly this change
     "ablate_k1": {"data.K": 1},
     "ablate_k8": {"data.K": 8},
     "ablate_per_frame": {"train.ctx_noise_mode": "per_frame"},
@@ -47,7 +48,7 @@ def test_ablation_configs_differ_from_debug_aug_only_in_name_and_the_ablated_key
     assert set(cfg) == set(base)
     assert {k for k in base if base[k] != cfg[k]} == {"name", *TRAIN_CHANGES[name]}
     assert cfg["name"] == name and all(cfg[k] == v for k, v in TRAIN_CHANGES[name].items())
-    # debug scale, as the roadmap asks: small U-Net, data/debug, the CP4-B steps, seed and context noise
+    # debug scale, small U-Net, data/debug, the debug_aug steps, seed and context noise
     assert (cfg["model.ch"], cfg["data.dirs"], cfg["train.steps"], cfg["seed"]) == ([64, 128, 256], ["debug"], 50_000, 0)
     assert cfg["train.aug_max"] == 0.7 and cfg["sampler.num_steps"] == 2
 
@@ -87,7 +88,7 @@ class IndexModel(CopyLastFrame):
 
 @pytest.mark.parametrize("K", [1, 8])
 def test_rollout_alignment_at_ablated_context_lengths(tmp_path: Path, K: int):
-    """Frame j (j >= K) is generated from frames j-K..j-1 with actions a_{j-K}..a_{j-1} (4.11)."""
+    """Frame j (j >= K) is generated from frames j-K..j-1 with actions a_{j-K}..a_{j-1}."""
     make_fake_shard(tmp_path / "eval", 2, [40, 30], 8, 8, encode_rows=True)
     T = 10
     traj = load_trajectories([tmp_path / "eval"], n=2, length=K + T, start=3)
@@ -105,7 +106,7 @@ def test_rollout_alignment_at_ablated_context_lengths(tmp_path: Path, K: int):
 # --- configs/eval/ablations.yaml and the plan --------------------------------------------------
 
 
-def test_ablations_config_follows_the_roadmap_and_d11():
+def test_ablations_config_follows_d11():
     cfg = load_config(ABLATIONS_YAML)
     assert cfg["steps"] == [1, 2, 3, 5, 10] and cfg["weights"] == [1, 1.5, 2, 3]
     assert (cfg["rollouts"]["T"], cfg["rollouts"]["n"]) == (100, 64)
@@ -159,7 +160,7 @@ def test_eval_calls_pass_sampler_settings_and_data_dirs(tmp_path: Path):
                 continue
             assert models[v.slug] in c.argv[c.argv.index("--models") + 1:]
             assert sets["dataset_dirs"] == [f"{tmp_path}/data/eval"]
-            # always explicit: the CP4 checkpoints store num_steps 3, D11 is 2
+            # always explicit: the debug_* checkpoints store num_steps 3, D11 is 2
             assert sets["num_steps"] == (v.num_steps or 2) and sets["cfg_scale"] == (v.cfg_scale or 1)
             if c.kind == "rollouts":
                 assert (sets["T"], sets["n"]) == (100, 64)
@@ -232,7 +233,7 @@ def test_submit_trains_then_evaluates_with_dependencies(tmp_path: Path):
     assert "--dependency=afterok:1002" in evals["context_noise"]
     assert not any(a.startswith("--dependency") for a in evals["steps"] + evals["cfg"])
     cmd = next(e["CMD"] for a, e in sbatch.calls if "CMD" in e)
-    assert cmd.startswith(f"python scripts/run_ablations.py eval --config {ABLATIONS_YAML}")
+    assert cmd.startswith(f"python scripts/run_ablations.py eval --config {shlex.quote(str(ABLATIONS_YAML))}")  # quoted if the path has spaces
     assert "--set data_root=/scratch/wm/data" in cmd  # the eval job sees the same overrides
     assert all(a[-1] == "scripts/slurm/eval.sbatch" and "--time=03:00:00" in a for a in evals.values())
 

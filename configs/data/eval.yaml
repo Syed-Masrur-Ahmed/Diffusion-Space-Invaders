@@ -1,4 +1,4 @@
-# Held-out rollout trajectories (ROADMAP CP2-A, 4.4): ~100 episodes of at most 400 steps.
+# Held-out rollout trajectories: ~100 episodes of at most 400 steps.
 # python scripts/collect.py --config configs/data/eval.yaml --workers 2
 out_dir: data/eval
 resolution: 84          # D10

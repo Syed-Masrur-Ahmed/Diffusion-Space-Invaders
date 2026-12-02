@@ -1,4 +1,4 @@
-"""Denoiser U-Net with AdaGN conditioning (ROADMAP 4.7, [FROZEN signature]). Implemented by CP3-C."""
+"""Denoiser U-Net with AdaGN conditioning."""
 
 from dataclasses import dataclass
 from typing import Any
@@ -16,10 +16,10 @@ _ACTION_INPUTS = ("adagn", "adagn+planes")
 
 @dataclass
 class UNetConfig:
-    """U-Net hyperparameters (4.7). `ch` depends on H: [64,128,256] for 84, [64,128,256,256] for 96.
+    """U-Net hyperparameters. `ch` depends on H: [64,128,256] for 84, [64,128,256,256] for 96.
 
     `action_input` "adagn" is the 4.7 conditioning. "adagn+planes" also feeds the latest action,
-    including NULL_ACTION, as NUM_ACTIONS+1 constant input planes (CP5-C).
+    including NULL_ACTION, as NUM_ACTIONS+1 constant input planes.
     """
 
     C: int

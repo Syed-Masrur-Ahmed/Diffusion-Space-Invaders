@@ -1,4 +1,4 @@
-"""WorldModel tests (4.10): fake checkpoints built from TinyDenoiserNet, plus one from the real trainer."""
+"""WorldModel tests: fake checkpoints built from TinyDenoiserNet, plus one from the real trainer."""
 
 import dataclasses
 import json
@@ -288,7 +288,7 @@ def test_propose_d11_explains_when_it_cannot_choose():
     assert no_reference["num_steps"] is None and "10" in no_reference["reason"]
 
 
-def test_bench_config_lists_the_roadmap_sweep():
+def test_bench_config_lists_the_planned_sweep():
     cfg = load_config(REPO / "configs/eval/bench_sampling.yaml")
     assert cfg["num_steps"] == [1, 2, 3, 5, 10]
     assert cfg["methods"] == ["euler", "heun"]

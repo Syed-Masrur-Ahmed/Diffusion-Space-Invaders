@@ -1,4 +1,4 @@
-"""Pick starting scenarios for the playable demo from held-out episodes, using RAM (ROADMAP CP6-B).
+"""Pick starting scenarios for the playable demo from held-out episodes, using RAM.
 
     python scripts/make_scenarios.py --config configs/demo/scenarios.yaml
 

@@ -10,9 +10,9 @@
 # Rerunning is safe: it widens only if no final_k8 run exists, resumes an unfinished run (--resume auto), and the
 # eval skips outputs that exist. The eval job scores the final model and the fine-tune at +20k and +40k steps:
 # - single-step: 2,048 data/full val targets at step >= 60, Euler N=2 (as Milestone 2 E4);
-# - rollouts: 64 data/eval trajectories, start 32, T=200, at N=2 (as CP6-A; the K=4 row is results/cp6/rollouts/
+# - rollouts: 64 data/eval trajectories, start 32, T=200, at N=2 (as the final evaluation; the K=4 row is results/cp6/rollouts/
 #   final_n2) and at N=1 (the browser demo's setting);
-# - counterfactual controllability at N=2 with the CP5-A IDM (as the CP6-C ablations).
+# - counterfactual controllability at N=2 with the IDM (as the ablations).
 # Outputs go to runs/k8_ft_final/; the eval job's log ends with a summary table.
 #
 # Settings: DATA_ROOT, PARTITION (gpuq), GRES (gpu:nvidia_l40s:1), DRY_RUN=1, SRC (the K=4 checkpoint), IDM_CKPT.
@@ -49,7 +49,7 @@ evaluate() {
     done
   done
   # One call per K (eval_counterfactual.py needs one K per call). The branch rows are the same for every
-  # K <= min_step (32), so the two calls score the same branches, as in the CP6-C ablations.
+  # K <= min_step (32), so the two calls score the same branches, as in the ablations.
   [ -f "$OUT/counterfactual/k4/metrics.json" ] || python scripts/eval_counterfactual.py \
     --config configs/eval/counterfactual.yaml --models "$SRC" --set "dataset_dirs=[$DATA_ROOT/eval]" \
     --set num_steps=2 --set "idm=$IDM_CKPT" --set "out_dir=$OUT/counterfactual/k4"

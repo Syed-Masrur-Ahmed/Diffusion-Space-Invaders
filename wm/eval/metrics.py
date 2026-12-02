@@ -1,4 +1,4 @@
-"""PSNR, SSIM, and LPIPS metrics (ROADMAP 4.11). Owned by CP3-A.
+"""PSNR, SSIM, and LPIPS metrics.
 
 Every metric takes `pred` and `target` as float tensors in [0, 1] with shape (N, C, H, W),
 C = 3 or 1, on any device, and returns one value per image, shape (N,).

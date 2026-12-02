@@ -1,4 +1,4 @@
-"""CP6-A failure gallery: example picking, band rates, rollout alignment, and the script end to end."""
+"""Failure gallery: example picking, band rates, rollout alignment, and the script end to end."""
 
 import importlib.util
 import json

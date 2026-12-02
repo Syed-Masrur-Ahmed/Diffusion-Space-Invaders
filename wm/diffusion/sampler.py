@@ -1,4 +1,4 @@
-"""Karras-schedule Euler/Heun sampler with action CFG (ROADMAP 4.8, 4.9)."""
+"""Karras-schedule Euler/Heun sampler with action CFG."""
 
 from dataclasses import dataclass
 
@@ -11,9 +11,9 @@ from wm.diffusion.edm import EDMDenoiser
 
 @dataclass
 class SamplerConfig:
-    """Sampler settings (4.9)."""
+    """Sampler settings."""
 
-    num_steps: int = 2  # D11 (CP4): 2 Euler steps beat 3 on rollouts
+    num_steps: int = 2  # D11: 2 Euler steps beat 3 on rollouts
     sigma_min: float = 2e-3
     sigma_max: float = 5.0
     rho: float = 7.0

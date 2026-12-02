@@ -1,4 +1,4 @@
-# Full training set (ROADMAP CP5-B): 5M agent and random steps, 84/max.
+# Full training set: 5M agent and random steps, 84/max.
 # python scripts/collect.py --config configs/data/full.yaml --workers 16 --set out_dir=<scratch>/data/full
 # data/debug measured 740 MiB per 500k rows, so 5M rows is ~7.5 GB.
 # Use at most 16 workers: 4 jobs x 16 = 64 writer ids keep seeds below EVAL_SEED_BASE.
@@ -11,7 +11,7 @@ total_steps: 5000000    # set exactly one of total_steps / total_episodes
 total_episodes: null
 max_rows: 100000
 jobs:
-  - name: agent_eps0.05 # clears more waves: late-wave and new-wave frames (CP2-A gap, D17)
+  - name: agent_eps0.05 # clears more waves: late-wave and new-wave frames (D17)
     policy: agent
     epsilon: [0.05, 0.05]
     fraction: 0.2
@@ -23,7 +23,7 @@ jobs:
     policy: agent
     epsilon: [0.3, 0.3]
     fraction: 0.2
-  - name: random        # action diversity for controllability (CP5-A)
+  - name: random        # action diversity for controllability
     policy: random
     epsilon: null
     fraction: 0.2

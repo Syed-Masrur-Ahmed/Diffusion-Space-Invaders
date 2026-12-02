@@ -1,4 +1,4 @@
-"""Inspect processed frames for the D10 resolution decision (ROADMAP CP1-A).
+"""Inspect processed frames for the D10 resolution decision.
 
 Default: write a figure of one raw frame and its {84, 96} x {area, max} x {RGB, grey} versions
 (4x nearest upscaling), with zoomed crops around the player's laser.
@@ -18,7 +18,7 @@ import numpy as np  # noqa: E402
 from wm.data.schema import ACTION_MEANINGS  # noqa: E402
 from wm.env import make_env, to_model_frame  # noqa: E402
 
-# Calibrated once by frame differencing right after FIRE (ALE 0.10, see progress/cp1-A.md):
+# Calibrated once by frame differencing right after FIRE (ALE 0.10):
 # the player laser and the alien bullets share this colour, but the game draws the player
 # laser only on even episode frame numbers (always moving up) and alien bullets only on odd
 # ones (always moving down). That alternation is the flicker that max-pooling removes.
@@ -34,7 +34,7 @@ FIRE_ACTIONS = [ACTION_MEANINGS.index(a) for a in ("FIRE", "RIGHTFIRE", "LEFTFIR
 
 
 def to_grey(frame: np.ndarray) -> np.ndarray:
-    """Luma greyscale (ROADMAP 4.5) of an RGB uint8 frame, as uint8 (H,W)."""
+    """Luma greyscale of an RGB uint8 frame, as uint8 (H,W)."""
     luma = frame.astype(np.float32) @ np.array([0.299, 0.587, 0.114], np.float32)
     return np.round(luma).astype(np.uint8)
 

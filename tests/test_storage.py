@@ -1,4 +1,4 @@
-"""Tests for the HDF5 shard writer, reader, validator, and make_fake_shard (CP1-B, ROADMAP 4.4).
+"""Tests for the HDF5 shard writer, reader, validator, and make_fake_shard.
 
 Episode lengths in this file are in rows: an episode with T steps has T + 1 rows.
 """

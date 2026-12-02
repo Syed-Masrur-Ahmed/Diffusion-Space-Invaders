@@ -1,4 +1,4 @@
-"""Controllability: constant action programs on world models vs the real emulator (ROADMAP CP5-A).
+"""Controllability: constant action programs on world models vs the real emulator.
 
     python scripts/eval_counterfactual.py --config configs/eval/counterfactual.yaml \
         --models copy_last runs/<run>/checkpoints/ckpt_last.pt --set idm=runs/idm/idm.pt

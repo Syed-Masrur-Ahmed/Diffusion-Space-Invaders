@@ -96,7 +96,7 @@ def test_gaussian_oracle_euler_3_steps():
 
     With this oracle each Euler step scales x by 1 + (s1 - s0) (1 - s^2 / (s0^2 + s^2)) / s0,
     starting from std sigma_0. On the default schedule that gives ~0.53 s; no s reaches within
-    15% (the original ROADMAP tolerance), see progress/cp2-C.md.
+    15%.
     """
     s = 0.3
     cfg = SamplerConfig(num_steps=3, method="euler")

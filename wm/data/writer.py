@@ -1,4 +1,4 @@
-"""HDF5 shard writer (ROADMAP 4.4, [FROZEN])."""
+"""HDF5 shard writer."""
 
 import json
 import subprocess
@@ -38,7 +38,7 @@ def _package_version(name: str) -> str:
 
 
 class ShardWriter:
-    """Writes episodes to rotating HDF5 shards `shard_w<worker:03d>_<index:05d>.h5` (4.4)."""
+    """Writes episodes to rotating HDF5 shards `shard_w<worker:03d>_<index:05d>.h5`."""
 
     def __init__(self, out_dir: str | Path, worker: int, frame_shape: tuple[int, int, int],
                  attrs: dict, max_rows: int = MAX_ROWS) -> None:

@@ -1,4 +1,4 @@
-# Starting scenarios for the playable demo (ROADMAP CP6-B).
+# Starting scenarios for the playable demo.
 # python scripts/make_scenarios.py --config configs/demo/scenarios.yaml
 dataset_dirs: [data/debug]  # downloadable (README); seeds disjoint from data/full, so the final model never saw
                             # these games. data/eval never gets below 12 aliens, so it has no few_invaders rows.

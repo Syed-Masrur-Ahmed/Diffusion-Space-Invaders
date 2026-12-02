@@ -1,4 +1,4 @@
-"""Tests for WindowDataset and make_dataloader (ROADMAP 4.5, CP2-B)."""
+"""Tests for WindowDataset and make_dataloader."""
 
 import pickle
 import zlib
@@ -64,7 +64,7 @@ def test_exact_alignment(shard_dir, K):
 
 
 def test_actions_never_minus_one_or_null(shard_dir):
-    """No window contains the last-row -1 action or the CFG NULL_ACTION (CP5-C relies on this)."""
+    """No window contains the last-row -1 action or the CFG NULL_ACTION (action CFG relies on this)."""
     for K in (1, 4, 8):
         for ds in both_splits([shard_dir], K):
             acts = torch.stack([it["actions"] for it in all_items(ds)])

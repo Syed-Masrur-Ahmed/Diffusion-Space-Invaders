@@ -1,4 +1,4 @@
-# Sampler speed and single-step quality (ROADMAP CP4-C, decision D11).
+# Sampler speed and single-step quality.
 #   python scripts/bench_sampling.py --config configs/eval/bench_sampling.yaml \
 #       --set model=runs/<run>/checkpoints/ckpt_last.pt
 # Speed is batch-1 frames/s. Quality is teacher-forced PSNR and LPIPS on `quality_n` val windows.
@@ -8,7 +8,7 @@ out_dir: runs/bench_sampling
 seed: 0                      # sampler generator, reseeded for every (device, method, steps) setting
 data:
   dataset_dirs: [data/debug]
-  val_fraction: 0.05         # must match training (4.5)
+  val_fraction: 0.05         # must match training
   batch_size: 32             # quality batches; speed is always batch 1
   num_workers: 0
 quality_n: 512               # val windows, spread evenly; 0 skips quality and the dataset

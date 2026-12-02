@@ -1,7 +1,7 @@
-# Action sensitivity (ROADMAP CP5-C): mean |LEFT - RIGHT| in the player band, one shared noise seed.
+# Action sensitivity: mean |LEFT - RIGHT| in the player band, one shared noise seed.
 #   python scripts/action_sensitivity.py --config configs/eval/action_sensitivity.yaml \
 #       --set model=runs/<run>/checkpoints/ckpt_last.pt
-# CP4 checkpoints still store num_steps 3. Pass --set num_steps=2 for those (D11).
+# The debug_aug and debug_noaug checkpoints still store num_steps 3. Pass --set num_steps=2 for those (D11).
 model: null                 # checkpoint path (--model or --set model= overrides)
 n: 64                       # val windows, spread evenly over the split
 weights: [1, 1.5, 2, 3]     # action CFG weights; 1 is the plain conditional path
@@ -19,7 +19,7 @@ data:
   dataset_dirs: [data/debug]
   K: 4                      # a checkpoint's own K and C are used; this must match the shards
   grayscale: false
-  val_fraction: 0.05        # must match training (4.5)
+  val_fraction: 0.05        # must match training
   batch_size: 8
 band_raw: [185, 195]        # player sprite rows on the 210-tall raw screen
 raw_height: 210

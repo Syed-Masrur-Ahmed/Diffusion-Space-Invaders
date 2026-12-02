@@ -1,4 +1,4 @@
-"""CP6-A report: source loading, table filling, figures, and docs/results.md matching the committed results."""
+"""Results report: source loading, table filling, figures, and docs/results.md matching the committed results."""
 
 import importlib.util
 import json

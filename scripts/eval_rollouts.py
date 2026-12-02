@@ -1,4 +1,4 @@
-"""Autoregressive rollouts on held-out eval trajectories: metrics vs horizon (ROADMAP 4.11, CP4-A).
+"""Autoregressive rollouts on held-out eval trajectories: metrics vs horizon.
 
     python scripts/eval_rollouts.py --config configs/eval/rollouts.yaml \
         --models copy_last runs/<run>/checkpoints/ckpt_last.pt --T 200 --n 64 --set ctx_levels=[0,1,2]
@@ -30,7 +30,7 @@ from wm.inference import WorldModel, WorldModelProtocol  # noqa: E402
 
 
 def to_model_frames(frames: np.ndarray, grayscale: bool) -> torch.Tensor:
-    """uint8 (..., H, W, 3) -> float (..., C, H, W) in [-1,1], as WindowDataset normalizes (4.5)."""
+    """uint8 (..., H, W, 3) -> float (..., C, H, W) in [-1,1], as WindowDataset normalizes."""
     x = torch.from_numpy(frames).movedim(-1, -3).float()  # float before any arithmetic on uint8
     if grayscale:
         x = (x * LUMA[:, None, None]).sum(-3, keepdim=True)

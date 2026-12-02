@@ -1,4 +1,4 @@
-"""Training loop, EMA, checkpointing, and resume (ROADMAP 4.12, 4.15). Owned by CP3-B; noise augmentation by CP4-B."""
+"""Training loop, EMA, checkpointing, and resume."""
 
 import contextlib
 import copy
@@ -50,7 +50,7 @@ class DataSection:
 
 @dataclass
 class ModelSection:
-    """Denoiser network: `unet` (4.7) or `tiny` (tests/fixtures.py::TinyDenoiserNet)."""
+    """Denoiser network: `unet` or `tiny` (tests/fixtures.py::TinyDenoiserNet)."""
 
     arch: str = "unet"
     ch: list[int] = field(default_factory=lambda: [64, 128, 256])
@@ -77,7 +77,7 @@ class TrainSection:
     ema_decay: float = 0.999
     p_action_drop: float = 0.1
     shuffle_actions: bool = False  # placebo control (Milestone 2 E5): train on another sample's actions
-    aug_max: float = 0.0  # context noise (4.8); 0 disables it
+    aug_max: float = 0.0  # context noise; 0 disables it
     ctx_noise_mode: str = "shared"  # shared | per_frame
     compile: bool = False
     allow_mps: bool = False
@@ -119,7 +119,7 @@ def load_run_config(path: str | Path, overrides: list[str] = ()) -> RunConfig:
 
 
 def drop_actions(actions: torch.LongTensor, p: float) -> torch.LongTensor:
-    """Replace each sample's whole (K,) action sequence with NULL_ACTION with probability p (4.8)."""
+    """Replace each sample's whole (K,) action sequence with NULL_ACTION with probability p."""
     if p <= 0:
         return actions
     drop = torch.rand(actions.shape[0]) < p  # global CPU RNG, saved in rng_states
@@ -132,7 +132,7 @@ def shuffle_actions(actions: torch.LongTensor) -> torch.LongTensor:
 
 
 def context_noise(context: Tensor, n_levels: int, aug_max: float, mode: str) -> tuple[Tensor, torch.LongTensor]:
-    """Noisy context and its (B, K) levels: level ~ U{0..n_levels-1}, context + level/(n_levels-1)*aug_max*eps (4.8).
+    """Noisy context and its (B, K) levels: level ~ U{0..n_levels-1}, context + level/(n_levels-1)*aug_max*eps.
 
     `context` is (B, K, ...). `mode` "shared" uses one level per sample, "per_frame" one per frame.
     aug_max = 0 returns the context itself and zero levels without drawing any random numbers.

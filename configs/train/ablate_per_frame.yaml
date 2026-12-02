@@ -1,4 +1,4 @@
-# CP6-C ablation, per_frame context noise: debug_aug.yaml (CP4-B aug-on, small U-Net, data/debug, 50k steps, seed 0)
+# Ablation, per_frame context noise: debug_aug.yaml (small U-Net, data/debug, 50k steps, seed 0)
 # with only `name` and this one setting changed. Submitted by scripts/run_ablations.py submit.
 #   python scripts/train.py --config configs/train/ablate_per_frame.yaml --dry-run
 # On Discovery, point at scratch with --set data.root=/path/to/scratch/data
@@ -17,7 +17,7 @@ data:
 
 model:
   arch: unet            # unet | tiny (tests/fixtures.py::TinyDenoiserNet, for tests and smoke jobs)
-  # "small" U-Net fields (4.7), kept here rather than in CP3-C's configs/model/small.yaml.
+  # "small" U-Net fields, kept here rather than in configs/model/small.yaml.
   ch: [64, 128, 256]    # 84 -> 42 -> 21
   n_res: 2
   emb_dim: 256
@@ -34,7 +34,7 @@ edm:                    # copied from configs/train/edm_default.yaml
   sigma_max: 20.0
 
 sampler:                # copied from configs/train/edm_default.yaml
-  num_steps: 2         # D11 (CP4)
+  num_steps: 2         # D11
   sigma_min: 2.0e-3
   sigma_max: 5.0
   rho: 7.0
@@ -52,8 +52,8 @@ train:
   ema_decay: 0.999      # EMA copies the weights exactly during warmup
   p_action_drop: 0.1
   shuffle_actions: false # placebo: train on another sample's actions (Milestone 2 E5)
-  aug_max: 0.7          # context noise augmentation (4.8), as in debug_aug.yaml
-  ctx_noise_mode: per_frame  # CP6-C ablation: shared is the CP4-B debug_aug run
+  aug_max: 0.7          # context noise augmentation, as in debug_aug.yaml
+  ctx_noise_mode: per_frame  # ablation: shared is the debug_aug run
   compile: false
   allow_mps: false      # use Apple MPS when no CUDA (local debugging only)
   runs_dir: runs

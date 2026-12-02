@@ -1,4 +1,4 @@
-"""CP4-B context noise augmentation tests (ROADMAP 4.8): levels, noise scale, modes, trainer wiring, resume."""
+"""Context noise augmentation tests: levels, noise scale, modes, trainer wiring, resume."""
 
 import dataclasses
 from pathlib import Path

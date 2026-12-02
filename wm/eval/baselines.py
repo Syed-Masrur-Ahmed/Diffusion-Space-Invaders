@@ -1,4 +1,4 @@
-"""Baseline world models (ROADMAP 4.10, 4.11). CopyLastFrame is owned by CP3-A."""
+"""Baseline world models."""
 
 import torch
 from torch import Tensor

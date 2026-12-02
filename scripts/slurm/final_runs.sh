@@ -1,5 +1,5 @@
 #!/bin/bash
-# Submit the CP6-A GPU jobs on Discovery (what Milestone 2 did not cover). Run from the repo root.
+# Submit the final-evaluation GPU jobs on Discovery (what Milestone 2 did not cover). Run from the repo root.
 #
 #   DATA_ROOT=<scratch>/data DRY_RUN=1 bash scripts/slurm/final_runs.sh   # print, submit nothing
 #   DATA_ROOT=<scratch>/data bash scripts/slurm/final_runs.sh             # submit
@@ -7,7 +7,7 @@
 #
 # Jobs (one L40S each, all on data/eval = validation; data/test was used once, in Milestone 2):
 # - rollouts (configs/eval/rollouts.yaml: 64 trajectories, T=200, start 32) of the final model at Euler N=2 (D11)
-#   and N=10, and of the CP4 aug-on model at N=2 (it stores num_steps 3, so N is always passed);
+#   and N=10, and of the debug_aug model at N=2 (it stores num_steps 3, so N is always passed);
 # - the speed table: bench_sampling.py on the final model, Euler N in {1,2,3,5,10}, cuda and cpu, quality on
 #   512 data/full val windows;
 # - the failure gallery: final_gallery.py (configs/eval/final.yaml), written to docs/figures/final_gallery*.

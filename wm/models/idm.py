@@ -1,4 +1,4 @@
-"""Inverse dynamics model: which action turned f_t into f_{t+1} (ROADMAP CP5-A).
+"""Inverse dynamics model: which action turned f_t into f_{t+1}.
 
 Two heads, move (0 none, 1 right, 2 left) and fire (0/1), from `ACTION_TO_MOVE_FIRE`. Fire is
 often unobservable (a laser already in flight makes FIRE a no-op), so its accuracy on real val

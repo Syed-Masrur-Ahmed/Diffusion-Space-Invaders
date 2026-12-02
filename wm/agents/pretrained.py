@@ -1,4 +1,4 @@
-"""Pretrained RL Baselines3 Zoo agent policy (ROADMAP 5, CP1-C)."""
+"""Pretrained RL Baselines3 Zoo agent policy."""
 
 import importlib.util
 import sys
@@ -16,7 +16,7 @@ _FALLBACK_REPO_IDS = (
     "sb3/dqn-SpaceInvadersNoFrameskip-v4",
     "sb3/qrdqn-SpaceInvadersNoFrameskip-v4",
 )
-# Schedules in the zoo zip are not picklable across SB3 versions (ROADMAP CP1-C).
+# Schedules in the zoo zip are not picklable across SB3 versions.
 _LOAD_CUSTOM_OBJECTS = {
     "learning_rate": 0.0,
     "lr_schedule": lambda _: 0.0,

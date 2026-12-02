@@ -1,4 +1,4 @@
-"""Action CFG and the adagn+planes U-Net input (ROADMAP CP5-C)."""
+"""Action CFG and the adagn+planes U-Net input."""
 
 import dataclasses
 import json
@@ -363,7 +363,7 @@ def test_propose_cfg_weight_picks_the_smallest_w_that_reaches_most_of_the_gain()
     assert propose_cfg_weight([])["w"] is None
 
 
-def test_sensitivity_config_lists_the_roadmap_sweep():
+def test_sensitivity_config_lists_the_planned_sweep():
     cfg = load_config(REPO / "configs/eval/action_sensitivity.yaml")
     assert cfg["weights"] == [1, 1.5, 2, 3]
     assert cfg["ctx_level"] == 0 and cfg["gain"] == 0.8

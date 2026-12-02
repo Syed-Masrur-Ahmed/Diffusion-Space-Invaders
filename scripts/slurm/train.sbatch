@@ -1,5 +1,5 @@
 #!/bin/bash
-# Training job on Discovery (ROADMAP 4.15). Partition, GPU type, time limit and account are
+# Training job on Discovery. Partition, GPU type, time limit and account are
 # passed on the sbatch command line, never written here. Run from the repo root.
 #
 #   CONFIG=configs/train/debug.yaml sbatch --partition=<gpu-partition> --time=<HH:MM:SS> \

@@ -1,4 +1,4 @@
-"""YAML config loading with `--set key=value` overrides, and conversion to dataclasses (ROADMAP 4.12)."""
+"""YAML config loading with `--set key=value` overrides, and conversion to dataclasses."""
 
 import dataclasses
 import re

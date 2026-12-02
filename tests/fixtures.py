@@ -1,4 +1,4 @@
-"""Shared test fixtures (ROADMAP 4.13). Workflows may append new fixtures at the end of this file."""
+"""Shared test fixtures: fake HDF5 shards and a tiny denoiser for fast CPU tests."""
 
 from pathlib import Path
 
@@ -52,7 +52,7 @@ def make_fake_shard(path: str | Path, n_episodes: int, lengths: list[int], H: in
 
 
 class TinyDenoiserNet(nn.Module):
-    """Tiny stand-in for UNet with the same forward signature (4.7), for fast CPU tests."""
+    """Tiny stand-in for UNet with the same forward signature, for fast CPU tests."""
 
     def __init__(self, C: int = 3, K: int = 4, n_levels: int = 10, hidden: int = 16) -> None:
         super().__init__()

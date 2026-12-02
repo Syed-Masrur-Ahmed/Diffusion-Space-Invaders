@@ -1,8 +1,8 @@
-# Inverse dynamics model (ROADMAP CP5-A): which action turned f_t into f_{t+1}.
+# Inverse dynamics model: which action turned f_t into f_{t+1}.
 #   python scripts/train_idm.py --config configs/train/idm.yaml
 # Trains on the train split of dataset_dirs and reports accuracy on the whole val split (real data).
 dataset_dirs: [data/debug]
-val_fraction: 0.05        # same episode split as the world model (4.5)
+val_fraction: 0.05        # same episode split as the world model
 seed: 0
 batch_size: 128
 num_workers: 2            # lazy HDF5 loader

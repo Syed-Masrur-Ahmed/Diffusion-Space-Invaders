@@ -1,4 +1,4 @@
-"""How much a world model moves when the next action flips from LEFT to RIGHT (ROADMAP CP5-C).
+"""How much a world model moves when the next action flips from LEFT to RIGHT.
 
 For val windows, predict the next frame twice under a shared noise seed: once with the last
 action set to LEFT, once to RIGHT. The score is the mean absolute difference, in 8-bit pixel

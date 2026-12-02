@@ -1,4 +1,4 @@
-"""Pixel detectors for controllability evaluation on real and generated frames (ROADMAP CP5-A).
+"""Pixel detectors for controllability evaluation on real and generated frames.
 
 Calibrated on stored 84x84 `max`-resized frames (D10), where the player is pure green
 (50,132,50) in raw rows 185-194 and the player's laser is a 2-column grey (142,142,142) streak

@@ -1,4 +1,4 @@
-"""CP6-B playable demo: scenario selection and loading, the play session, and the headless play loop."""
+"""Playable demo: scenario selection and loading, the play session, and the headless play loop."""
 
 import importlib.util
 import json

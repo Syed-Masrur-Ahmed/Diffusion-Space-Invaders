@@ -1,4 +1,4 @@
-"""Collect Space Invaders episodes into HDF5 shards (ROADMAP 4.4, CP2-A).
+"""Collect Space Invaders episodes into HDF5 shards.
 
     python scripts/collect.py --config configs/data/debug.yaml --workers 4
     python scripts/collect.py --config configs/data/eval.yaml --workers 2 --set out_dir=data/eval_b

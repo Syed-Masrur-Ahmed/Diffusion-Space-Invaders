@@ -1,8 +1,8 @@
-"""Shared constants: actions, dataset sources, end reasons, and the HDF5 schema (ROADMAP 4.3, 4.4)."""
+"""Shared constants: actions, dataset sources, end reasons, and the HDF5 schema."""
 
 import numpy as np
 
-# Actions (4.3). NULL_ACTION is the classifier-free guidance token and never appears in data.
+# Actions. NULL_ACTION is the classifier-free guidance token and never appears in data.
 ACTION_MEANINGS = ["NOOP", "FIRE", "RIGHT", "LEFT", "RIGHTFIRE", "LEFTFIRE"]
 NUM_ACTIONS = 6
 NULL_ACTION = 6
@@ -21,7 +21,7 @@ END_STOPPED = 3  # human quit
 SCHEMA_VERSION = 1
 RAM_SIZE = 128
 
-# Seed ranges (4.4, CP2-A, CP3-A). Training seeds stay below EVAL_SEED_BASE.
+# Seed ranges. Training seeds stay below EVAL_SEED_BASE.
 EPISODE_UID_STRIDE = 10_000_000  # episode_uid = worker * stride + local_counter
 EVAL_SEED_BASE = 1_000_000_000
 HUMAN_SEED_BASE = 2_000_000_000

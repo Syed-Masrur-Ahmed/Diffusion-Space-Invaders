@@ -1,4 +1,4 @@
-"""Train the diffusion world model (ROADMAP CP3-B, 4.12, 4.15).
+"""Train the diffusion world model.
 
     python scripts/train.py --config configs/train/debug.yaml
     python scripts/train.py --config configs/train/debug.yaml --dry-run --set model.arch=tiny

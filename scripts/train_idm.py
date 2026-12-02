@@ -1,4 +1,4 @@
-"""Train the inverse dynamics model on real transitions and report its accuracy on real val (ROADMAP CP5-A).
+"""Train the inverse dynamics model on real transitions and report its accuracy on real val.
 
     python scripts/train_idm.py --config configs/train/idm.yaml [--set steps=500]
 

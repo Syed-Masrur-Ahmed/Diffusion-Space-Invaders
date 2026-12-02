@@ -1,4 +1,4 @@
-"""Check every ROADMAP 4.4 invariant across a dataset's shards and print statistics.
+"""Check every dataset schema invariant (docs/design.md) across a dataset's shards and print statistics.
 
 Usage: python scripts/validate_data.py <dataset_dir>
 Exits non-zero on any violation; each violation is printed with its shard and row.

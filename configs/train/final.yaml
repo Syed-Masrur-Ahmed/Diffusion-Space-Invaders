@@ -1,4 +1,4 @@
-# CP5-B final run: base U-Net, K=4, data/full/ + data/human/, context noise on (D22).
+# Final K=4 run: base U-Net, K=4, data/full/ + data/human/, context noise on (D22).
 #   python scripts/train.py --config configs/train/final.yaml --dry-run --set data.root=<scratch>/data
 #   DATA_ROOT=<scratch>/data bash scripts/slurm/final_chain.sh     # chained Discovery jobs
 # data/human/ may be empty or missing; shards are listed per dir.
@@ -17,7 +17,7 @@ data:
 
 model:
   arch: unet            # unet | tiny (tests/fixtures.py::TinyDenoiserNet, for tests and smoke jobs)
-  # "base" U-Net fields (4.7), same as configs/model/base.yaml at 84: 34.35M parameters.
+  # "base" U-Net fields, same as configs/model/base.yaml at 84: 34.35M parameters.
   ch: [128, 256, 384]   # 84 -> 42 -> 21
   n_res: 2
   emb_dim: 256
@@ -34,7 +34,7 @@ edm:                    # copied from configs/train/edm_default.yaml
   sigma_max: 20.0
 
 sampler:                # copied from configs/train/edm_default.yaml
-  num_steps: 2         # D11 (CP4)
+  num_steps: 2         # D11
   sigma_min: 2.0e-3
   sigma_max: 5.0
   rho: 7.0
@@ -52,7 +52,7 @@ train:
   ema_decay: 0.999      # EMA copies the weights exactly during warmup
   p_action_drop: 0.1
   shuffle_actions: false # placebo: train on another sample's actions (Milestone 2 E5)
-  aug_max: 0.7          # context noise augmentation (4.8, D22)
+  aug_max: 0.7          # context noise augmentation (D22)
   ctx_noise_mode: shared  # shared | per_frame
   compile: false
   allow_mps: false      # use Apple MPS when no CUDA (local debugging only)

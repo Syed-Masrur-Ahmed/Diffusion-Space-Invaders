@@ -1,4 +1,4 @@
-"""Policy interface used by the collector (ROADMAP 5, CP1-C)."""
+"""Policy interface used by the collector."""
 
 from typing import Protocol
 

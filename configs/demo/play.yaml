@@ -1,4 +1,4 @@
-# Playable demo: play Space Invaders inside the world model (ROADMAP CP6-B).
+# Playable demo: play Space Invaders inside the world model.
 # python scripts/play_model.py --ckpt runs/<run>/checkpoints/ckpt_last.pt
 ckpt: null                  # checkpoint path, or copy_last (--ckpt overrides)
 scenarios: demo/scenarios.json

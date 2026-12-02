@@ -16,19 +16,19 @@
 # also exists after a time-limit stop) and skips unfinished runs and evals whose metrics.json already exists,
 # so run it again as more runs finish. Per run: single-step metrics on the E4 windows, rollouts on data/eval.
 # R0 also gets X2 (sampler steps 3 instead of the default 2). One counterfactual job scores copy-last and
-# every finished run against the real emulator, with the CP5 IDM (E5: placebo vs R0).
+# every finished run against the real emulator, with the IDM (E5: placebo vs R0).
 #
 # Every training run is configs/train/debug.yaml (small U-Net, batch 64, 50k steps, aug_max 0, seed 0)
 # on data/full with exactly one change. R0 has no context noise, so X1 (aug_max 0.7) is one change.
 # E6 subsets keep the play-style mix: data/full has 16 writers per job (w = job*16 + i), and
 # full_pN links the shards of writers with i < n for every job (n = 2, 4, 8: 12.5/25/50%).
-# Links keep the shard names, so each episode stays in the same train/val split (4.5).
+# Links keep the shard names, so each episode stays in the same train/val split.
 #
 # Settings: DATA_ROOT (required), PARTITION (gpuq), GRES (gpu:nvidia_l40s:1), CPU_PARTITION (standard),
-# TIME_SMALL (06:00:00), TIME_BASE (12:00:00), DRY_RUN=1, and for `eval` M1_CKPT and FINAL_CKPT (the CP3 and
-# CP5-B checkpoints, defaults below), for `posteval` IDM_CKPT and RUNS_DIR (runs).
+# TIME_SMALL (06:00:00), TIME_BASE (12:00:00), DRY_RUN=1, and for `eval` M1_CKPT and FINAL_CKPT (the Milestone 1 and
+# final K=4 checkpoints, defaults below), for `posteval` IDM_CKPT and RUNS_DIR (runs).
 #
-# e9 and test use copy-last, R0 (test: all 3 seeds), X1 (the best one-change run) and the CP5 final model, and
+# e9 and test use copy-last, R0 (test: all 3 seeds), X1 (the best one-change run) and the final K=4 model, and
 # need those runs finished. e9 runs on data/eval (validation); test is the one evaluation on data/test.
 set -euo pipefail
 : "${DATA_ROOT:?set DATA_ROOT=<scratch>/data (holds full/ and eval/)}"

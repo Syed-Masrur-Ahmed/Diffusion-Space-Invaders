@@ -1,5 +1,5 @@
 #!/bin/bash
-# Second seed for the CP6-C context-length result (K=8 vs K=4, small U-Net, data/debug, 50k steps). Run from the
+# Second seed for the context-length result (K=8 vs K=4, small U-Net, data/debug, 50k steps). Run from the
 # repo root on Discovery:
 #
 #   DRY_RUN=1 bash scripts/slurm/k8_seed.sh     # print the sbatch commands, submit nothing
@@ -7,7 +7,7 @@
 #   bash scripts/slurm/k8_seed.sh eval          # what the eval job runs (also rerunnable by hand on a GPU node)
 #
 # Training: ablate_k8.yaml and debug_aug.yaml (the K=4 reference) with seed=1, as ablate_k8_seed1 and
-# debug_aug_seed1. Eval, for K=4 and K=8 at seeds 0 and 1, with the CP6-C settings (Euler N=2, w=1, sampler seed 0):
+# debug_aug_seed1. Eval, for K=4 and K=8 at seeds 0 and 1, with the ablation settings (Euler N=2, w=1, sampler seed 0):
 # - rollouts: 64 data/eval trajectories, start 32, T=100, one model per call as run_ablations.py does;
 # - single-step: 2,048 data/debug val targets at step >= 60 (the same targets for every K), as k8_check.sbatch.
 # Outputs go to runs/k8_seed/; the eval job's log ends with a summary table.

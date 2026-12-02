@@ -1,4 +1,4 @@
-# K=8 fine-tune of the final model (after CP6): runs/20261118-0501_final (K=4, 200k steps) widened to K=8 by
+# K=8 fine-tune of the final model: runs/20261118-0501_final (K=4, 200k steps) widened to K=8 by
 # scripts/widen_context.py, then trained 40k more steps. Same as final.yaml except `name`, `data.K`, `train.steps`
 # and `train.keep_last`. The small-model pilot (ft_k8_pilot.yaml) recovered the K=8 rollout gain in 20k steps at
 # batch 64. Submitted by scripts/slurm/k8_finetune_final.sh.
@@ -20,7 +20,7 @@ data:
 
 model:
   arch: unet            # unet | tiny (tests/fixtures.py::TinyDenoiserNet, for tests and smoke jobs)
-  # "base" U-Net fields (4.7), same as configs/model/base.yaml at 84: 34.35M parameters.
+  # "base" U-Net fields, same as configs/model/base.yaml at 84: 34.35M parameters.
   ch: [128, 256, 384]   # 84 -> 42 -> 21
   n_res: 2
   emb_dim: 256
@@ -37,7 +37,7 @@ edm:                    # copied from configs/train/edm_default.yaml
   sigma_max: 20.0
 
 sampler:                # copied from configs/train/edm_default.yaml
-  num_steps: 2         # D11 (CP4)
+  num_steps: 2         # D11
   sigma_min: 2.0e-3
   sigma_max: 5.0
   rho: 7.0
@@ -55,7 +55,7 @@ train:
   ema_decay: 0.999      # EMA copies the weights exactly during warmup
   p_action_drop: 0.1
   shuffle_actions: false # placebo: train on another sample's actions (Milestone 2 E5)
-  aug_max: 0.7          # context noise augmentation (4.8, D22)
+  aug_max: 0.7          # context noise augmentation (D22)
   ctx_noise_mode: shared  # shared | per_frame
   compile: false
   allow_mps: false      # use Apple MPS when no CUDA (local debugging only)

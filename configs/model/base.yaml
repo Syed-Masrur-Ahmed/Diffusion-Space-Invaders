@@ -1,4 +1,4 @@
-# U-Net "base" (ROADMAP 4.7): small with wider channels. UNetConfig fields except C, K, H.
+# U-Net "base": small with wider channels. UNetConfig fields except C, K, H.
 # Build with wm.models.unet.unet_config(load_config(path), C, K, H); `ch` is picked by H.
 ch:
   84: [128, 256, 384]        # 84 -> 42 -> 21; 34.4M parameters at C=3, K=4

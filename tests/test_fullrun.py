@@ -1,4 +1,4 @@
-"""CP5-B: full dataset config, final training config, and the chained Slurm submitter."""
+"""Full dataset config, final training config, and the chained Slurm submitter."""
 
 import os
 import subprocess
@@ -36,7 +36,7 @@ def test_full_plan_is_valid_and_sized():
 def test_full_adds_low_epsilon_agent_and_keeps_random():
     jobs = load_config(FULL_YAML)["jobs"]
     eps = [j["epsilon"][1] for j in jobs if j["policy"] == "agent"]
-    assert min(eps) <= 0.05  # late-wave coverage (CP2-A, D17)
+    assert min(eps) <= 0.05  # late-wave coverage (D17)
     assert sum(j["fraction"] for j in jobs if j["policy"] == "random") >= 0.15  # action diversity
 
 
@@ -53,7 +53,7 @@ def test_full_seeds_are_training_seeds_disjoint_from_debug(debug_workers):
 # --- configs/train/final.yaml -----------------------------------------------------------------
 
 
-def test_final_config_has_debug_keys_and_roadmap_settings():
+def test_final_config_has_debug_keys_and_final_settings():
     base, cfg = _flat(load_run_config(DEBUG_YAML)), _flat(load_run_config(FINAL_YAML))
     assert set(cfg) == set(base)
     assert cfg["name"] == "final"
@@ -71,7 +71,7 @@ def test_final_model_is_base_unet():
     cfg = load_run_config(FINAL_YAML)
     assert list(cfg.model.ch) == load_config(REPO / "configs/model/base.yaml")["ch"][84]
     n = sum(p.numel() for p in build_net(cfg.model, C=3, K=cfg.data.K, H=84).parameters())
-    assert 34_000_000 < n < 35_000_000  # 34.35M (ROADMAP 1.5, CP3)
+    assert 34_000_000 < n < 35_000_000  # 34.35M
 
 
 # --- scripts/slurm/final_chain.sh -------------------------------------------------------------

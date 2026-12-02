@@ -1,4 +1,4 @@
-# CP6-A final evaluation: the failure gallery (scripts/final_gallery.py) and the tables and figures of
+# Final evaluation: the failure gallery (scripts/final_gallery.py) and the tables and figures of
 # docs/results.md (scripts/final_report.py). The GPU jobs are in scripts/slurm/final_runs.sh.
 #   python scripts/final_gallery.py --config configs/eval/final.yaml --set gallery.model=runs/<run>/checkpoints/ckpt_last.pt
 #   python scripts/final_report.py write --config configs/eval/final.yaml    # tables into docs/results.md, figures
@@ -35,11 +35,11 @@ report:
     R0 seed 1: results/milestone2/test/single_step/20261120-2017_m2_r0_seed1_ckpt_0050000/metrics.json
     R0 seed 2: results/milestone2/test/single_step/20261120-2032_m2_r0_seed2_ckpt_0050000/metrics.json
     X1 (R0 + context noise): results/milestone2/test/single_step/20261121-0120_m2_x1_aug_ckpt_0050000/metrics.json
-    Final (base, 200k): results/milestone2/test/single_step/20261118-0501_final_ckpt_last/metrics.json
+    Final K=4 (base, 200k): results/milestone2/test/single_step/20261118-0501_final_ckpt_last/metrics.json
   single_step_val:
     copy-last: results/milestone2/e4/copy_last/metrics.json
     M1 (small, 20k, data/debug): results/milestone2/e4/20261105-0558_debug_small_ckpt_last/metrics.json
-    Final (base, 200k): results/milestone2/e4/20261118-0501_final_ckpt_last/metrics.json
+    Final K=4 (base, 200k): results/milestone2/e4/20261118-0501_final_ckpt_last/metrics.json
   rollouts_test:
     copy-last: results/milestone2/test/rollouts/copy_last/metrics.json
     M1 (small, 20k, data/debug): results/milestone2/test/rollouts/m1/metrics.json
@@ -47,34 +47,45 @@ report:
     R0 seed 1: results/milestone2/test/rollouts/r0_seed1/metrics.json
     R0 seed 2: results/milestone2/test/rollouts/r0_seed2/metrics.json
     X1 (R0 + context noise): results/milestone2/test/rollouts/x1_aug/metrics.json
-    Final (base, 200k): results/milestone2/test/rollouts/final/metrics.json
+    Final K=4 (base, 200k): results/milestone2/test/rollouts/final/metrics.json
   rollouts_val:
     copy-last: results/milestone2/rollouts/copy_last/metrics.json
     R0 (small, 50k): results/milestone2/rollouts/r0/metrics.json
     X1 (R0 + context noise): results/milestone2/rollouts/x1_aug/metrics.json
-    CP4 aug-on (small, 50k, data/debug): results/cp6/rollouts/cp4_aug/metrics.json
-    Final, Euler N=2: results/cp6/rollouts/final_n2/metrics.json
-    Final, Euler N=10: results/cp6/rollouts/final_n10/metrics.json
+    debug_aug (small, 50k, data/debug): results/cp6/rollouts/cp4_aug/metrics.json
+    Final K=4, Euler N=2: results/cp6/rollouts/final_n2/metrics.json
+    Final K=4, Euler N=10: results/cp6/rollouts/final_n10/metrics.json
+  single_step_k8:   # data/full val, the same 2,048 targets for every row
+    Final K=4 (base, 200k): results/cp6/k8_ft_final/single_step/20261118-0501_final_ckpt_last/metrics.json
+    K=8 fine-tune, +20k: results/cp6/k8_ft_final/single_step/20261201-0331_final_k8_ckpt_0020000/metrics.json
+    K=8 fine-tune, +40k (final): results/cp6/k8_ft_final/single_step/20261201-0331_final_k8_ckpt_0040000/metrics.json
+  rollouts_k8:      # data/eval, the same 64 trajectories as rollouts_val
+    Final K=4, N=2: results/cp6/rollouts/final_n2/metrics.json
+    K=8 +20k, N=2: results/cp6/k8_ft_final/rollouts/n2/20261201-0331_final_k8_ckpt_0020000/metrics.json
+    K=8 +40k (final), N=2: results/cp6/k8_ft_final/rollouts/n2/20261201-0331_final_k8_ckpt_0040000/metrics.json
+    Final K=4, N=1: results/cp6/k8_ft_final/rollouts/n1/20261118-0501_final_ckpt_last/metrics.json
+    K=8 +40k (final), N=1: results/cp6/k8_ft_final/rollouts/n1/20261201-0331_final_k8_ckpt_0040000/metrics.json
   counterfactual_test:
     Real emulator: results/milestone2/test/counterfactual/metrics.json::real
     copy-last: results/milestone2/test/counterfactual/metrics.json::copy_last
     M1 (small, 20k, data/debug): results/milestone2/test/counterfactual_m1/metrics.json::debug_small
     R0 (small, 50k): results/milestone2/test/counterfactual/metrics.json::m2_r0
     X1 (R0 + context noise): results/milestone2/test/counterfactual/metrics.json::m2_x1_aug
-    Final (base, 200k): results/milestone2/test/counterfactual/metrics.json::final
+    Final K=4 (base, 200k): results/milestone2/test/counterfactual/metrics.json::final
   events_val:
     copy-last: results/milestone2/e9/events.json::copy_last
     R0 (small, 50k): results/milestone2/e9/events.json::m2_r0
     X1 (R0 + context noise): results/milestone2/e9/events.json::m2_x1_aug
-    Final (base, 200k): results/milestone2/e9/events.json::final
+    Final K=4 (base, 200k): results/milestone2/e9/events.json::final
   nn_val:
     R0 (small, 50k): results/milestone2/e9/nn.json::m2_r0
     X1 (R0 + context noise): results/milestone2/e9/nn.json::m2_x1_aug
-    Final (base, 200k): results/milestone2/e9/nn.json::final
+    Final K=4 (base, 200k): results/milestone2/e9/nn.json::final
   speed:
-    Final (base, 200k): results/cp6/bench/results.json
+    Final K=4 (base, 200k): results/cp6/bench/results.json
   gallery:
-    Final (base, 200k): docs/figures/final_gallery.json
+    Final K=4 (base, 200k): docs/figures/final_gallery.json
   figures:   # figure file name: the rollout table it plots
     final_horizon_test.png: rollouts_test
     final_horizon_val.png: rollouts_val
+    final_horizon_k8.png: rollouts_k8

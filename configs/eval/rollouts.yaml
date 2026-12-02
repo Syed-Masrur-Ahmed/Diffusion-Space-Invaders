@@ -1,4 +1,4 @@
-# Autoregressive rollouts on held-out eval trajectories (ROADMAP 4.11, CP4-A).
+# Autoregressive rollouts on held-out eval trajectories.
 # python scripts/eval_rollouts.py --config configs/eval/rollouts.yaml --models copy_last runs/<run>/checkpoints/ckpt_last.pt
 models: [copy_last]       # copy_last and/or checkpoint paths (--models overrides)
 dataset_dirs: [data/eval]

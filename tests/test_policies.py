@@ -1,4 +1,4 @@
-"""Policies: random holds, epsilon mixing, and the pretrained zoo agent (CP1-C)."""
+"""Policies: random holds, epsilon mixing, and the pretrained zoo agent."""
 
 import numpy as np
 import pytest

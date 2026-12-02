@@ -1,4 +1,4 @@
-"""Space Invaders environment and frame transforms (ROADMAP 4.3). Owned by CP1-A after Phase 0."""
+"""Space Invaders environment and frame transforms."""
 
 from typing import Any
 

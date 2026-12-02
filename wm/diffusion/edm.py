@@ -1,4 +1,4 @@
-"""EDM preconditioning, noise sampling, and loss (ROADMAP 4.6)."""
+"""EDM preconditioning, noise sampling, and loss."""
 
 import math
 from dataclasses import dataclass
@@ -9,7 +9,7 @@ from torch import Tensor, nn
 
 @dataclass
 class EDMConfig:
-    """EDM hyperparameters (4.6)."""
+    """EDM hyperparameters."""
 
     sigma_data: float = 0.5
     p_mean: float = -0.4
