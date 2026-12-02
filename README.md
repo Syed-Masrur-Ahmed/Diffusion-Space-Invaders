@@ -117,7 +117,7 @@ pytest -m "slow or network or env"                 # longer tests that need ALE 
 
 ## Team
 
-Radiant Descent: Syed Masrur Ahmed, Aunonto, Michael. Training ran on Dartmouth's Discovery cluster.
+Radiant Descent: Syed Masrur Ahmed, Aunonto Rahman, Michael Dai. Training ran on Dartmouth's Discovery cluster.
 
 ## References
 
