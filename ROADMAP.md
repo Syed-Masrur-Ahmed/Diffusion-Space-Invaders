@@ -64,6 +64,7 @@ to see what already exists.
 | CP6 | B: Playable demo | `cp6/B-demo` | Syed | DONE |
 | CP6 | Extra: browser demo (ONNX, GitHub Pages) | `web/feasibility` | Syed | DONE |
 | CP6 | C: Ablations | `cp6/C-ablations` | Michael | DONE |
+| CP6 | Extra: K=8 fine-tune of the final model (D24) | `main` | Syed | DONE (demo and web export still K=4) |
 | CP7 | Stretch: agent trained inside the world model | `cp7/*` | any | TODO |
 
 ### 1.2 Done so far
@@ -285,8 +286,9 @@ on `data/full` with one change; jobs in `scripts/slurm/m2_runs.sh`.
   (https://syed-masrur-ahmed.github.io/Diffusion-Space-Invaders/). It runs the final model with 1 step in fp16 on
   WebGPU (11.6 frames/s on an M1 laptop). The model and scenarios are loaded from the Hugging Face repo
   `Syed-Masrur-Ahmed/diffusion-space-invaders-demo`.
-- Discovery jobs: `scripts/slurm/cp6_jobs.sh` (CP6-A `final_runs.sh` + CP6-C `run_ablations.py submit`) and
-  `scripts/slurm/k8_check.sbatch`. Results in `results/cp6/`, `docs/figures/final_*`, `docs/figures/ablation_*`.
+- Discovery jobs: `scripts/slurm/cp6_jobs.sh` (CP6-A `final_runs.sh` + CP6-C `run_ablations.py submit`),
+  `scripts/slurm/k8_check.sbatch`, `k8_seed.sh`, `k8_finetune_pilot.sh` and `k8_finetune_final.sh`. Results in
+  `results/cp6/`, `docs/figures/final_*`, `docs/figures/ablation_*`.
 - **D11 rechecked on `base`:** N=1 and N=2 tie, while N=3-10 lose 6-9 dB at h=1 and gain nothing up to h=100.
   N=10 has the lowest LPIPS only at h=200. w > 1 adds nothing. N=2, w = 1 stand.
 - **Context noise:** off collapses at long horizons; `shared` and `per_frame` are equal. D22 stands.
@@ -294,7 +296,12 @@ on `data/full` with one change; jobs in `scripts/slurm/m2_runs.sh`.
   +5 dB single-step and +7 dB rollout PSNR at h=50 (LPIPS 0.011 vs 0.035). It also beats the K=4 final `base`
   model in rollouts. It is not a leak (0% capped windows, val loss only ~30% lower). The grids show K=4 cannot
   tell which alien march/animation pose comes next, and K=8 mostly can. A second seed (2026-12-01) reproduces it.
-  See open questions.
+- **K=8 fine-tune of the final model (2026-12-02, D24).** `scripts/widen_context.py` widens a trained checkpoint
+  to K=8 with zero weights on the extra, older frames (exactly the old model at step 0). A `small` pilot recovered
+  the K=8 rollout gain in 20k steps but stayed 2.5 dB short single-step. On `base`, 40k fine-tune steps
+  (`final_k8`) beat the K=4 final model by +4.7 dB single-step, +9.1 dB rollout PSNR at h=50 and +6.4 dB at
+  h=100 (LPIPS h=200 0.094 vs 0.120), with the same controllability (36/36 ordered, fire 0.599, IDM move 0.679).
+  N=1 matches N=2. `final_k8` is the final model from here on; `docs/results.md` and the demos still use K=4.
 - The final model fails mostly by losing the player's laser (missed in 71% of real-laser frames at h=51-200) and
   by dropping aliens (vanished in 11% of frames at h ≤ 10, 37% at h=51-200).
 - `tests/test_ablations.py::test_submit_trains_then_evaluates_with_dependencies` fails when the repo path
@@ -352,16 +359,18 @@ on `data/full` with one change; jobs in `scripts/slurm/m2_runs.sh`.
 | D20 | Model YAMLs hold `UNetConfig` fields except `C, K, H` (from the data); `ch` maps resolution to channel list. At 96 the 4.7 lists give 22.9M (`small`) and 52.8M (`base`), above the targets; targets apply at 84 (D10). | Final (CP3-C) |
 | D21 | The sampler draws its initial noise on the generator's device, then moves it to the model's device; `eval_single_step.py` seeds a CPU generator. The same seed then gives the same samples on CPU, MPS and CUDA (CPU vs MPS agree to 1e-6 relative on all metrics). Earlier evals seeded a generator on the model's device, so CUDA and CPU results differed (PSNR 34.36 vs 33.84). | Final (Milestone 1) |
 | D22 | Context noise augmentation is on for all training from CP5 (`aug_max` 0.7, `n_levels` 10, `shared`); inference uses `ctx_level` 0. CP4: aug beats no-aug by +2.5 dB PSNR at h=20 and h=50 and 22% lower LPIPS at h=200; levels 0-2 at inference are equal within CI. | Final (CP4) |
-| D23 | Final model: `base` U-Net (34.4M), K=4, batch 128, 200k steps on `data/full/` only (no human data: none was recorded, and 1 h is ~1% of `data/full`). Human play is recorded after the run as a test set. `adagn` action input (both CP4 and CP5 models read actions, so `adagn+planes` was not trained). | Final (CP5) |
+| D23 | Final model: `base` U-Net (34.4M), K=4, batch 128, 200k steps on `data/full/` only (no human data: none was recorded, and 1 h is ~1% of `data/full`). Human play is recorded after the run as a test set. `adagn` action input (both CP4 and CP5 models read actions, so `adagn+planes` was not trained). | Superseded by D24 (K=8) |
+| D24 | Final model after CP6: **`final_k8`** = the D23 model widened to K=8 (`scripts/widen_context.py`) and fine-tuned 40k steps (`configs/train/final_k8.yaml`, batch 128, `data/full`). Checkpoint `runs/20261201-0331_final_k8/checkpoints/ckpt_0040000.pt` (Discovery). Chosen over a K=8 run from scratch (~2 days of GPU): 40k steps is a fifth of the original 200k, and it closed the single-step gap on `base`. Sampling stays Euler N=2, w=1 (D11); N=1 matches it. | Final (after CP6) |
 
 ### 1.4 Open questions
 
 - Discovery: partition `gpuq`; Python 3.13 via uv (there is no 3.13 module). Time limit 5
   days. GPUs: `nvidia_l40s` (48 GB, 8 per node) and `nvidia_a100_80gb_pcie_3g.40gb` MIG
   slices (4). A 50k-step `small` run takes ~2.4 h on one L40S (~385 samples/s).
-- **K=8 on the `base` model?** CP6-C K=8 beats K=4 by +4-5 dB single-step and +7 dB at h=50 on `small`, at both
-  seeds 0 and 1 (`k8_seed.sh`; seed-to-seed spread ≤ 1.3 dB). Options: a `base` K=8 run (~42 h at 200k steps,
-  more with 9-frame windows) or a K=8 fine-tune of the final model. The demo, web export and D23 assume K=4.
+- **K=8 demos and write-up.** D24 made `final_k8` the final model, but `docs/results.md`, the CP6-B demo
+  (`demo/scenarios.json`, 4 context frames) and the browser export (`final_1step_fp16.onnx`) are still K=4.
+  Re-export with `export_onnx.py --steps 1 --fp16`, regenerate the scenarios with 8 frames, upload both to Hugging
+  Face, and check `play_model.py` and `web/index.html` with K=8.
 - Human play (target ≥ 1 hour total): not recorded yet; now a CP6 test set, not training
   data (D23). `play_record.py` exists (CP3-A).
 - Intel Macs: PyTorch has no Intel-Mac wheels that support Python 3.13 (CP1-A used 3.12 +
@@ -408,7 +417,9 @@ The integrator adds rows at each checkpoint.
 | 2026-11-30 | CP6 | **Failure gallery**, final model, horizons 1-10 / 11-50 / 51-200: aliens vanished 11.1/35.2/37.1%, hallucinated 1.1/16.8/34.4%, player laser missed 9.4/22.3/70.9%, phantom laser 1.2/6.3/11.4%. Figures: `docs/figures/final_gallery_{drift,aliens,laser}.png`. |
 | 2026-11-30 | CP6 | **Ablations** (`docs/figures/ablation_results.md`, `data/eval` rollouts T=100, PSNR h=50 / LPIPS h=100). Context length (`small`, `data/debug`): K=1 21.41 / 0.070, K=4 22.72 / 0.064, **K=8 30.07 / 0.040**. Context noise: off 16.59 / 0.131, `shared` 22.72 / 0.064, `per_frame` 22.57 / 0.057. Steps (final): N=1/2/3/5/10 23.44/23.72/23.15/22.87/22.55, LPIPS 0.064/0.063/0.060/0.064/0.062. CFG (final) w=1/1.5/2/3: 23.72/23.83/23.67/22.38, ordered 34/35/35/36 of 36, fire 0.599/0.583/0.552/0.521. CP5-C counterfactual numbers reproduced. |
 | 2026-12-01 | CP6 | **K=8 single-step check** (`k8_check.sbatch`, 2,048 `data/debug` val targets at step ≥ 60, the same targets for every K, N=2), PSNR / SSIM / LPIPS: copy-last 33.94 / 0.966 / 0.0121, K=1 33.94 / 0.831 / 0.0110, K=4 37.13 / 0.889 / 0.0078, **K=8 42.18 / 0.941 / 0.0034**; 0% at the PSNR cap. Val loss 47k-50k mean: K=1 0.00148, K=4 0.00156, K=8 0.00108. Results in `results/cp6/k8_check/`. |
-| 2026-12-01 | CP6 | **K=8 second seed** (`k8_seed.sh`, seed 1 for K=4 and K=8, `small`, `data/debug`, 50k steps; N=2, w=1). Single-step PSNR / LPIPS (same 2,048 targets): K=4 37.13 / 0.0078 (seed 0), 38.39 / 0.0082 (seed 1); K=8 42.18 / 0.0034, 42.05 / 0.0034. Rollouts (`data/eval`, T=100), PSNR h=10 / h=50 / h=100, LPIPS h=50 / h=100: K=4 29.35 / 22.72 / 19.49, 0.035 / 0.064 (seed 0), 28.52 / 22.41 / 19.23, 0.035 / 0.067 (seed 1); **K=8 35.36 / 30.07 / 24.15, 0.011 / 0.040 (seed 0), 36.03 / 29.82 / 23.20, 0.013 / 0.045 (seed 1)**. The K=8 gain holds across seeds. Results in `results/cp6/k8_seed/` once copied. |
+| 2026-12-01 | CP6 | **K=8 second seed** (`k8_seed.sh`, seed 1 for K=4 and K=8, `small`, `data/debug`, 50k steps; N=2, w=1). Single-step PSNR / LPIPS (same 2,048 targets): K=4 37.13 / 0.0078 (seed 0), 38.39 / 0.0082 (seed 1); K=8 42.18 / 0.0034, 42.05 / 0.0034. Rollouts (`data/eval`, T=100), PSNR h=10 / h=50 / h=100, LPIPS h=50 / h=100: K=4 29.35 / 22.72 / 19.49, 0.035 / 0.064 (seed 0), 28.52 / 22.41 / 19.23, 0.035 / 0.067 (seed 1); **K=8 35.36 / 30.07 / 24.15, 0.011 / 0.040 (seed 0), 36.03 / 29.82 / 23.20, 0.013 / 0.045 (seed 1)**. The K=8 gain holds across seeds. Results in `results/cp6/k8_seed/`. |
+| 2026-12-01 | CP6 | **K=8 fine-tune pilot** (`k8_finetune_pilot.sh`: `debug_aug` K=4 at 50k widened to K=8, then 20k steps, `small`, `data/debug`; same evals as the second-seed row). Single-step PSNR / LPIPS: +10k 39.27 / 0.0051, +20k 39.63 / 0.0043 (K=8 from scratch 42.1, K=4 37.1-38.4). Rollout PSNR h=10 / h=50 / h=100, LPIPS h=50: +10k 34.71 / 28.45 / 24.37, 0.016; **+20k 35.11 / 29.86 / 24.27, 0.011**, within the two from-scratch K=8 seeds. Rollout gain recovered, single-step 2.5 dB short. |
+| 2026-12-02 | CP6 | **K=8 fine-tune of the final model** (`k8_finetune_final.sh`, `final_k8`, 40k steps after widening; D24). Single-step (2,048 `data/full` val targets, step ≥ 60, N=2) PSNR / SSIM / LPIPS: final K=4 40.62 / 0.937 / 0.0065, +20k 43.67 / 0.939 / 0.0026, **+40k 45.34 / 0.953 / 0.0024**. Rollouts (64 `data/eval`, T=200, N=2) PSNR h=10 / 50 / 100 / 200, LPIPS h=200: K=4 36.78 / 22.63 / 19.08 / 16.56, 0.120; +20k 41.94 / 31.08 / 23.57 / 17.39, 0.114; **+40k 41.69 / 31.76 / 25.43 / 18.26, 0.094**. At N=1, h=50 / 200: K=4 22.38 / 16.30, +40k 31.66 / 18.21. Counterfactual (N=2, one call per K, same branches): ordered K=4 34/36, +20k 36/36, +40k 36/36; fire 0.599 / 0.583 / 0.599 (real 0.625); IDM move 0.681 / 0.673 / 0.679 (real 0.689). Results in `results/cp6/k8_ft_final/`. |
 | 2026-12-01 | CP6 | Fast suite 403 passed, 1 failed (`test_ablations.py` quoting test; fails only when the repo path has spaces) after merging A, B, C and `web/feasibility` (370 → 382 → 401 → 404 tests). `slow or network or env or gpu` 30 passed, 1 skipped (no CUDA) (macOS arm64, CPU, Python 3.13.2, ale-py 0.12.1). |
 
 ---
