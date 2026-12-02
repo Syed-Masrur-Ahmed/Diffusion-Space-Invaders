@@ -70,17 +70,16 @@
         <p id="overlay-msg">Runs on your GPU with WebGPU. The download is cached for your next visit.</p>
       </div>
     </div>
-    <div class="row" id="scenarios" aria-label="Starting scenario"></div>
     <div class="row">
       <button id="play" disabled>Pause</button>
-      <button id="restart" disabled>Restart</button>
+      <button id="restart" disabled>New game</button>
     </div>
     <div class="touch" aria-hidden="true">
       <button data-key="arrowleft">◀</button><button data-key="arrowright">▶</button><button data-key=" ">Fire</button>
     </div>
     <div class="stat" id="stat"></div>
     <p class="note keys-hint" style="text-align:center;margin:4px 0 0">
-      <kbd>A</kbd>/<kbd>D</kbd> or arrows move, <kbd>Space</kbd> fires, <kbd>R</kbd> restarts, <kbd>1</kbd>–<kbd>4</kbd> pick a scenario.</p>
+      <kbd>A</kbd>/<kbd>D</kbd> or arrows move, <kbd>Space</kbd> fires, <kbd>R</kbd> starts a new game.</p>
   </section>
 
   <h2>What you are looking at</h2>
@@ -98,8 +97,8 @@
   </ol>
 
   <h2>Things to try</h2>
-  <p>Shoot the last few aliens and see whether a new wave appears. Wait for the UFO in the <i>UFO</i> scenario. Lose
-    your last life and see what the model thinks comes next. Stand still under fire. Where the model gets something
+  <p>Shoot down the whole wave and see whether a new one appears. Wait for the UFO to fly over. Lose your last life
+    and see what the model thinks comes next. Stand still under fire. Where the model gets something
     wrong (an alien that will not die, a score that jumps), you are seeing the limits of what it learned.</p>
 
   <h2>Speed</h2>
@@ -124,7 +123,6 @@ const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
 const ASSETS = LOCAL ? "" : HF_BASE + "k8/";  // the K=8 model (D24); a new path so cached K=4 files are not reused
 const MODEL = (LOCAL ? "models/" : "") + "final_1step_fp16.onnx";  // top level of the Hugging Face repo
 const TARGET_HZ = 15;
-const SCENARIO_LABELS = { fresh_game: "Fresh game", few_invaders: "Few aliens", ufo: "UFO incoming", one_life: "Last life" };
 
 const $ = (id) => document.getElementById(id);
 ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(navigator.hardwareConcurrency || 4, 8) : 1;
@@ -167,27 +165,22 @@ async function fetchBytes(url, onProgress) {
 }
 
 let session, data, K, C, H, W, P, ep;
-let context, actions, frameU8, scenario = 0, playing = false, looping = false;
+let context, actions, frameU8, starts, playing = false, looping = false, restartPending = false;
 const keys = new Set();
 const fireLatch = { left: 0, press() { this.left = 4; }, tick(held) { const f = held || this.left > 0; this.left = Math.max(this.left - 1, 0); return f; } };
 
-const typeOf = (i) => data.scenarios[i].name.replace(/_\d+$/, "");
-// A type's button starts its first scenario, or its next one when that type is already showing.
-function pickType(type) {
-  const ids = data.scenarios.map((s, i) => i).filter((i) => typeOf(i) === type);
-  reset(ids[(ids.indexOf(scenario) + 1) % ids.length]);
-}
+// Each game starts from the real opening frames of a held-out episode (a fresh_game scenario in scenarios.json).
+// A restart asked for while a frame is being generated waits for that frame, so the old game's frame never lands
+// in the new game's context.
+function restart() { if (looping) restartPending = true; else { reset(); draw(); } }
 
-function reset(i = scenario) {
-  scenario = i;
-  const s = data.scenarios[i], f = Uint8Array.from(atob(s.frames), (c) => c.charCodeAt(0));  // (K,H,W,3) uint8
+function reset() {
+  const s = starts[Math.floor(rand() * starts.length)], f = Uint8Array.from(atob(s.frames), (c) => c.charCodeAt(0));  // (K,H,W,3) uint8
   context = new Float32Array(K * C * P);  // the model wants (1, K*C, H, W) in [-1, 1]
   for (let k = 0; k < K; k++) for (let c = 0; c < C; c++) for (let p = 0; p < P; p++)
     context[(k * C + c) * P + p] = f[(k * P + p) * 3 + c] / 127.5 - 1;
   actions = s.actions.slice();
   frameU8 = new Uint8ClampedArray(f.subarray((K - 1) * P * 3));
-  document.querySelectorAll("#scenarios button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.type === typeOf(i)));
-  draw();
 }
 
 async function step(action) {
@@ -214,6 +207,7 @@ async function loop() {
   let last = performance.now(), frames = 0, t0 = last;
   try {
     while (playing) {
+      if (restartPending) { restartPending = false; reset(); }
       const left = keys.has("a") || keys.has("arrowleft"), right = keys.has("d") || keys.has("arrowright");
       await step(keysToAction(left, right, fireLatch.tick(keys.has(" "))));
       draw();
@@ -231,6 +225,7 @@ async function loop() {
     }
   } catch (e) { playing = false; $("stat").textContent = `stopped: ${e.message || e}`; }
   looping = false;
+  if (restartPending) { restartPending = false; reset(); draw(); }  // New game pressed during the last frame
   $("play").textContent = playing ? "Pause" : "Play";
 }
 
@@ -255,15 +250,10 @@ $("load").onclick = async () => {
     });
     $("load").textContent = "Starting the model...";
     session = await ort.InferenceSession.create(bytes, { executionProviders: [ep] });
-    for (const type of new Set(data.scenarios.map((s, i) => typeOf(i)))) {
-      const b = document.createElement("button");
-      b.textContent = SCENARIO_LABELS[type] || type;
-      b.dataset.type = type;
-      b.onclick = () => { pickType(type); b.blur(); };
-      $("scenarios").append(b);
-    }
-    reset(0);
-    await step(0); reset(0);  // warm-up: the first run compiles the GPU kernels
+    starts = data.scenarios.filter((s) => s.name.startsWith("fresh_game"));
+    if (!starts.length) throw new Error("scenarios.json has no fresh_game scenario");
+    reset();
+    await step(0); reset(); draw();  // warm-up: the first run compiles the GPU kernels
     $("overlay").hidden = true;
     $("play").disabled = $("restart").disabled = false;
     setPlaying(true);
@@ -274,7 +264,7 @@ $("load").onclick = async () => {
 };
 
 $("play").onclick = (e) => { setPlaying(!playing); e.currentTarget.blur(); };
-$("restart").onclick = (e) => { reset(); e.currentTarget.blur(); };
+$("restart").onclick = (e) => { restart(); e.currentTarget.blur(); };
 document.addEventListener("visibilitychange", () => { if (document.hidden && playing) setPlaying(false); });
 
 function press(k) { if (k === " " && !keys.has(" ")) fireLatch.press(); keys.add(k); }
@@ -283,8 +273,7 @@ addEventListener("keydown", (e) => {
   if ([" ", "arrowleft", "arrowright"].includes(k)) e.preventDefault();
   press(k);
   if (!session) return;
-  if (k === "r") reset();
-  else if (/^[1-9]$/.test(k)) document.querySelectorAll("#scenarios button")[+k - 1]?.click();
+  if (k === "r") restart();
 });
 addEventListener("keyup", (e) => keys.delete(e.key.toLowerCase()));
 addEventListener("blur", () => keys.clear());

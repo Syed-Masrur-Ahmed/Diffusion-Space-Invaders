@@ -6,7 +6,7 @@
   - batch 1, `ctx_level` 0, CFG `w` = 1;
   - `--fp16` also writes a float16 copy;
   - `--scenarios` writes `web/scenarios.json` (the cp6-B scenarios, frames as base64).
-- `web/index.html` is the playable demo: the final model, 1 step, fp16, on WebGPU with a WASM CPU fallback, at a target of 15 Hz. It also has the four scenario types and keyboard controls.
+- `web/index.html` is the playable demo: the final model, 1 step, fp16, on WebGPU with a WASM CPU fallback, at a target of 15 Hz, with keyboard and touch controls. Each game starts from the real opening frames of a held-out episode (a `fresh_game` scenario, picked at random). It had buttons for all four scenario types until 2026-12-02: those were removed because switching mid-frame mixed two games (see the K=8 follow-up).
 - `web/dev.html` is the benchmark page. `web/serve.py` serves `web/` locally with the cross-origin isolation headers that multi-threaded WASM needs.
 - `.github/workflows/pages.yml` publishes `web/index.html` to GitHub Pages on each push to `main` that changes it. The model and scenarios are not in git: the page loads them from the Hugging Face repo `Syed-Masrur-Ahmed/diffusion-space-invaders-demo` (`final_1step_fp16.onnx` and `scenarios.json` at its top level), and the browser caches them in Cache Storage.
 
@@ -65,6 +65,7 @@ None.
 ## Follow-ups
 - **Re-exporting the assets:** when the model or scenarios change, re-run `export_onnx.py --steps 1 --fp16 --scenarios demo/scenarios.json` and upload `final_1step_fp16.onnx` and `scenarios.json` to the Hugging Face repo. Use a new folder for a new model, so browsers do not reuse a cached old model with new scenarios.
 - **K=8 (D24, 2026-12-02):** the page now loads from the `k8/` folder of the Hugging Face repo, and its text says eight frames. `export_onnx.py` takes K from the checkpoint (a K=8 test was added), and the scenario rows are the same for K=8. The K=4 files stay at the top level of the repo.
+- **Normal game only (2026-12-02):** the scenario buttons and the 1-9 keys are gone. A restart pressed while a frame was being generated used to let that frame land in the new game's context. "New game" (and `R`) now waits for the frame in progress. Tested in Chrome on the M1: 25 restarts at random moments while playing, restarts while paused and at the moment of pausing, all leaving exactly the start frames in the context; 11.6-12.2 frames/s with the K=8 model.
 - **Browsers without WebGPU** fall back to the WASM CPU backend, which runs about 3 frames/s even on the smaller M1 model. Safari and Firefox support is untested.
   - On GitHub Pages it is slower still. Pages cannot send the COOP/COEP headers, so the page is not cross-origin isolated and the WASM fallback runs on 1 thread (`ort.env.wasm.numThreads`), not 8.
 - **Integrator:** add a status-board row and a results-log row to the ROADMAP for this work.
