@@ -81,8 +81,6 @@
   .stat b { color: var(--fg); font-weight: 600; }
   .note { color: var(--muted); font-size: 13px; }
   .warn { color: var(--warn); }
-  .caption { color: var(--muted); font-size: 13px; margin: 14px 0 0; line-height: 1.6; }
-  .caption b { color: var(--fg); }
 
   .touch { display: none; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px; max-width: 504px; margin: 16px auto 0; }
   .touch button { padding: 18px 0; font-size: 14px; touch-action: none; user-select: none; -webkit-user-select: none; }
@@ -139,8 +137,6 @@
     <p class="note keys-hint" style="text-align:center;margin:4px 0 0">
       <kbd>A</kbd>/<kbd>D</kbd> or arrows move, <kbd>Space</kbd> fires, <kbd>R</kbd> starts a new game.</p>
   </section>
-  <p class="caption"><b>Figure 1.</b> Interactive rollout. Each game starts from eight real frames of a held-out
-    episode; every later frame is sampled from the model given the keys you press.</p>
 
   <h2>Method</h2>
   <p>The training data is about five million steps of Space Invaders recorded through the Arcade Learning Environment
